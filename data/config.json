@@ -1,0 +1,125 @@
+{
+  "site": {
+    "name": "网址导航",
+    "description": "一个轻巧、干净、响应式的网址导航，收录科研办公、开发设计与悠闲娱乐常用站点。",
+    "author": "Yunli"
+  },
+  "nav": [
+    {
+      "label": "首页",
+      "href": "/",
+      "icon": "house",
+      "children": [
+        { "label": "作者站点", "href": "/#group-author", "icon": "pen-nib" },
+        { "label": "常用推荐", "href": "/#group-common", "icon": "star" },
+        { "label": "程序代码", "href": "/#group-code", "icon": "code" },
+        { "label": "工作职场", "href": "/#group-work", "icon": "briefcase" },
+        { "label": "生信科研", "href": "/#group-research", "icon": "hourglass" },
+        { "label": "教育学习", "href": "/#group-study", "icon": "graduation-cap" },
+        { "label": "悠闲娱乐", "href": "/#group-fun", "icon": "mug-hot" },
+        { "label": "社区论坛", "href": "/#group-forum", "icon": "comments" },
+        { "label": "工具集合", "href": "/#group-tools", "icon": "screwdriver-wrench" },
+        { "label": "素材资源", "href": "/#group-media", "icon": "image" }
+      ]
+    },
+    { "label": "作者", "href": "/posts", "icon": "book" },
+    {
+      "label": "关于",
+      "href": "/about",
+      "icon": "gear",
+      "children": [
+        { "label": "项目说明", "href": "/about", "icon": "circle-info" },
+        { "label": "网站提交", "href": "/about#submit", "icon": "paper-plane" },
+        { "label": "友情链接", "href": "/about#links", "icon": "link" },
+        { "label": "联系方式", "href": "/about#contact", "icon": "comment" }
+      ]
+    }
+  ],
+  "heroTabs": [
+    {
+      "label": "常用",
+      "active": 1,
+      "engines": [
+        { "label": "知识", "url": "https://zh.wikipedia.org/wiki/Special:Search?search={q}", "placeholder": "搜索维基百科词条" },
+        { "label": "百度", "url": "https://www.baidu.com/s?wd={q}", "placeholder": "百度一下，你就知道" },
+        { "label": "必应", "url": "https://www.bing.com/search?q={q}", "placeholder": "必应搜索，全球视野" },
+        { "label": "谷歌", "url": "https://www.google.com/search?q={q}", "placeholder": "Google 搜索，探索世界" },
+        { "label": "软件", "url": "https://www.baidu.com/s?wd={q}%20软件下载", "placeholder": "搜索软件与工具下载" },
+        { "label": "文献", "url": "https://xueshu.baidu.com/s?wd={q}", "placeholder": "搜索学术文献与论文" }
+      ]
+    },
+    {
+      "label": "搜索",
+      "active": 0,
+      "engines": [
+        { "label": "百度", "url": "https://www.baidu.com/s?wd={q}", "placeholder": "百度一下，你就知道" },
+        { "label": "必应", "url": "https://www.bing.com/search?q={q}", "placeholder": "必应搜索，全球视野" },
+        { "label": "谷歌", "url": "https://www.google.com/search?q={q}", "placeholder": "Google 搜索，探索世界" },
+        { "label": "360", "url": "https://www.so.com/s?q={q}", "placeholder": "360 搜索，安全上网" },
+        { "label": "搜狗", "url": "https://www.sogou.com/web?query={q}", "placeholder": "搜狗搜索，更快更懂你" }
+      ]
+    },
+    {
+      "label": "工具",
+      "active": 2,
+      "engines": [
+        { "label": "权重查询", "url": "https://www.aizhan.com/cha/{q}/", "placeholder": "请输入网址(不带 https://)" },
+        { "label": "友链检测", "url": "https://tool.chinaz.com/webmaster/friendlink?url={q}", "placeholder": "请输入网址(不带 https://)" },
+        { "label": "域名信息查询", "url": "https://whois.chinaz.com/{q}", "placeholder": "请输入网址(不带 https://)" },
+        { "label": "PING 检测", "url": "https://tool.chinaz.com/ping/{q}", "placeholder": "请输入网址(不带 https://)" },
+        { "label": "死链检测", "url": "https://tool.chinaz.com/deadlink?url={q}", "placeholder": "请输入网址(不带 https://)" }
+      ]
+    },
+    {
+      "label": "社区",
+      "active": 1,
+      "engines": [
+        { "label": "知乎", "url": "https://www.zhihu.com/search?type=content&q={q}", "placeholder": "搜索知乎问题与回答" },
+        { "label": "微信", "url": "https://weixin.sogou.com/weixin?type=2&query={q}", "placeholder": "微信公众平台" },
+        { "label": "微博", "url": "https://s.weibo.com/weibo?q={q}", "placeholder": "搜索微博内容" },
+        { "label": "豆瓣", "url": "https://www.douban.com/search?q={q}", "placeholder": "搜索豆瓣内容" }
+      ]
+    },
+    {
+      "label": "生活",
+      "active": 1,
+      "engines": [
+        { "label": "淘宝", "url": "https://s.taobao.com/search?q={q}", "placeholder": "淘宝搜索" },
+        { "label": "京东", "url": "https://search.jd.com/Search?keyword={q}", "placeholder": "京东搜索" },
+        { "label": "下厨房", "url": "https://www.xiachufang.com/search/?keyword={q}", "placeholder": "搜索菜谱做法" },
+        { "label": "香哈菜谱", "url": "https://www.xiangha.com/so/{q}", "placeholder": "搜索香哈菜谱" },
+        { "label": "12306", "url": "https://www.12306.cn/index/", "placeholder": "前往 12306 查询车票" }
+      ]
+    },
+    {
+      "label": "求职",
+      "active": 0,
+      "engines": [
+        { "label": "前程无忧", "url": "https://we.51job.com/pc/search?keyword={q}", "placeholder": "搜索职位与招聘信息" },
+        { "label": "BOSS直聘", "url": "https://www.zhipin.com/web/geek/job?query={q}", "placeholder": "搜索 BOSS 直聘职位" },
+        { "label": "智联招聘", "url": "https://sou.zhaopin.com/?kw={q}", "placeholder": "搜索智联招聘职位" },
+        { "label": "拉勾", "url": "https://www.lagou.com/wn/jobs?kd={q}", "placeholder": "搜索互联网职位" },
+        { "label": "猎聘", "url": "https://www.liepin.com/zhaopin/?key={q}", "placeholder": "搜索猎聘高端职位" }
+      ]
+    }
+  ],
+  "footerLinks": [
+    { "label": "网站提交", "href": "/about#submit", "icon": "paper-plane" },
+    { "label": "友情链接", "href": "/about#links", "icon": "link" },
+    { "label": "关于导航", "href": "/about", "icon": "circle-info" }
+  ],
+  "friendLinks": [
+    { "name": "语雀", "url": "https://www.yuque.com" },
+    { "name": "GitHub", "url": "https://github.com" },
+    { "name": "V2EX", "url": "https://www.v2ex.com" },
+    { "name": "少数派", "url": "https://sspai.com" },
+    { "name": "阮一峰的网络日志", "url": "https://www.ruanyifeng.com/blog/" },
+    { "name": "MDN", "url": "https://developer.mozilla.org" },
+    { "name": "思否", "url": "https://segmentfault.com" },
+    { "name": "掘金", "url": "https://juejin.cn" },
+    { "name": "开源中国", "url": "https://www.oschina.net" },
+    { "name": "CSDN", "url": "https://www.csdn.net" },
+    { "name": "博客园", "url": "https://www.cnblogs.com" },
+    { "name": "阿里云", "url": "https://www.aliyun.com" }
+  ]
+}

@@ -1,0 +1,104 @@
+---
+import type { SiteConfig } from '../lib/data';
+
+interface Props {
+  config: SiteConfig;
+}
+
+const { config } = Astro.props;
+const tabs = config.heroTabs;
+const initialTab = 0;
+const initialEngine = tabs[initialTab]?.active ?? 0;
+const defaultEngine = tabs[initialTab]?.engines[initialEngine];
+---
+
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('/hero.svg')" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/55" aria-hidden="true"></div>
+
+  <div class="relative">
+    <div class="mx-auto flex max-w-3xl flex-col items-center px-4 pb-14 pt-10 sm:pb-16 sm:pt-12">
+      <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 sm:gap-x-10">
+        {
+          tabs.map((tab, index) => (
+            <button
+              type="button"
+              data-hero-tab={tab.label}
+              data-tab-index={index}
+              class:list={[
+                'hero-tab relative pb-2 text-[14px] tracking-wide transition-colors',
+                index === initialTab ? 'text-white' : 'text-white/55 hover:text-white/85',
+              ]}
+            >
+              {tab.label}
+              <span
+                class:list={[
+                  'absolute inset-x-0 -bottom-px mx-auto h-[2px] rounded-full bg-brand transition-all',
+                  index === initialTab ? 'w-8 opacity-100' : 'w-0 opacity-0',
+                ]}
+              />
+            </button>
+          ))
+        }
+      </div>
+
+      <form
+        id="search-form"
+        action={defaultEngine?.url.replace('{q}', '')}
+        method="get"
+        class="relative mt-6 w-full"
+        autocomplete="off"
+      >
+        <input
+          id="search-input"
+          name="q"
+          type="search"
+          placeholder={defaultEngine?.placeholder}
+          class="h-12 w-full rounded-full border border-white/15 bg-white/95 pl-6 pr-14 text-[15px] text-[#1f2328] shadow-lg shadow-black/25 outline-none transition-all duration-200 placeholder:text-[#9aa1ab] hover:border-white/40 hover:bg-white hover:shadow-xl hover:shadow-black/30 focus:border-white/60 focus:bg-white focus:shadow-xl focus:shadow-black/30 sm:h-[52px]"
+        />
+        <button
+          type="submit"
+          aria-label="搜索"
+          class="group/search absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-[15px] text-[#5b6470] transition-all duration-200 hover:bg-brand/10 hover:text-brand sm:h-10 sm:w-10"
+        >
+          <i class="fa-solid fa-magnifying-glass transition-transform duration-200 group-hover/search:scale-110"></i>
+        </button>
+      </form>
+
+      <div class="mt-4 grid w-full">
+        {
+          tabs.map((tab, index) => (
+            <div
+              data-engine-group={index}
+              data-engine-active={tab.active ?? 0}
+              class:list={[
+                'relative col-start-1 row-start-1 flex w-full flex-wrap items-center justify-center gap-x-7 gap-y-1 sm:gap-x-9',
+                index === initialTab ? '' : 'pointer-events-none invisible',
+              ]}
+            >
+              <span
+                class="engine-caret pointer-events-none absolute hidden h-[7px] w-[13px] bg-white sm:block"
+                style="clip-path:polygon(0 0,100% 0,50% 100%);top:-15px;left:calc(50% - 6.5px)"
+              />
+              {tab.engines.map((engine, engineIndex) => (
+                <button
+                  type="button"
+                  data-engine-url={engine.url}
+                  data-engine-placeholder={engine.placeholder}
+                  class:list={[
+                    'engine-btn text-[13px] tracking-wide transition-colors',
+                    index === initialTab && engineIndex === initialEngine
+                      ? 'text-white'
+                      : 'text-white/50 hover:text-white/85',
+                  ]}
+                >
+                  {engine.label}
+                </button>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

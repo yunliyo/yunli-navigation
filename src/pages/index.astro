@@ -1,0 +1,225 @@
+---
+import Base from '../layouts/Base.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import FriendLinks from '../components/FriendLinks.astro';
+import FloatingActions from '../components/FloatingActions.astro';
+import { getConfig, getSectionsWithLinks } from '../lib/data';
+
+const config = getConfig();
+const { groups } = getSectionsWithLinks();
+---
+
+<Base>
+  <Sidebar config={config} groups={groups} />
+
+  <main class="lg:pl-[178px]">
+    <Header config={config} />
+    <Hero config={config} />
+
+    <div class="bg-grid border-t border-line">
+      <div class="mx-auto max-w-[1600px] space-y-9 px-4 py-7 sm:px-6 lg:px-8">
+        {
+          groups.map((group) => {
+            const hasGroupHeader = !(group.items.length === 1 && group.items[0].name === group.name);
+            return (
+              <div id={`group-${group.id}`} data-group={group.id} class="scroll-mt-16 space-y-6">
+                {hasGroupHeader && (
+                  <div class="flex items-center gap-2.5">
+                    <span class="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-brand/10 text-[13px] text-brand">
+                      <i class={`fa-solid fa-${group.icon}`} aria-hidden="true" />
+                    </span>
+                    <h2 class="text-[16px] font-semibold tracking-wide text-ink">{group.name}</h2>
+                  </div>
+                )}
+
+                <div class={hasGroupHeader ? 'space-y-7 border-l-2 border-line pl-4 sm:pl-5' : 'space-y-7'}>
+                  {group.items.map((section) => (
+                    <Section
+                      id={section.id}
+                      name={section.name}
+                      icon={section.icon}
+                      tags={section.tags}
+                      items={section.items}
+                    />
+                  ))}
+                </div>
+              </div>
+            );
+          })
+        }
+
+        <div id="empty-state" class="hidden py-16 text-center">
+          <i class="fa-solid fa-magnifying-glass mb-3 block text-[26px] text-muted" aria-hidden="true" />
+          <p class="text-[13.5px] text-muted">没有找到匹配的站点，换个关键词试试</p>
+        </div>
+
+        <FriendLinks items={config.friendLinks} />
+
+        <footer class="border-t border-line pt-5 text-[12.5px] text-muted">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p>© {new Date().getFullYear()} {config.site.author} · {config.site.name}</p>
+            <p class="hidden sm:block">{config.site.description}</p>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <FloatingActions />
+</Base>
+
+<script>
+  const form = document.getElementById('search-form') as HTMLFormElement | null;
+  const input = document.getElementById('search-input') as HTMLInputElement | null;
+  const engineGroups = Array.from(document.querySelectorAll<HTMLElement>('[data-engine-group]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.site-card'));
+  const sectionEls = Array.from(document.querySelectorAll<HTMLElement>('[data-section]'));
+  const emptyState = document.getElementById('empty-state');
+  let action = form?.getAttribute('action') ?? '';
+
+  function positionCaret(group: HTMLElement, btn: HTMLElement) {
+    const caret = group.querySelector<HTMLElement>('.engine-caret');
+    if (!caret) return;
+    const groupRect = group.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+    if (!groupRect.width) return;
+    caret.style.left = `${btnRect.left - groupRect.left + btnRect.width / 2 - 6.5}px`;
+  }
+
+  function applyEngine(btn: HTMLElement | undefined) {
+    if (!btn) return;
+    const group = btn.closest<HTMLElement>('[data-engine-group]');
+    group?.querySelectorAll<HTMLElement>('.engine-btn').forEach((el) => {
+      el.classList.toggle('text-white', el === btn);
+      el.classList.toggle('text-white/50', el !== btn);
+    });
+    action = btn.dataset.engineUrl ?? '';
+    if (form) form.setAttribute('action', action.replace('{q}', ''));
+    if (input) input.placeholder = btn.dataset.enginePlaceholder ?? '';
+    if (group) positionCaret(group, btn);
+  }
+
+  engineGroups.forEach((group) => {
+    group.querySelectorAll<HTMLElement>('[data-engine-url]').forEach((btn) => {
+      btn.addEventListener('click', () => applyEngine(btn));
+    });
+  });
+
+  function showEngineGroup(index: number) {
+    engineGroups.forEach((group) => {
+      const isActive = Number(group.dataset.engineGroup) === index;
+      group.classList.toggle('invisible', !isActive);
+      group.classList.toggle('pointer-events-none', !isActive);
+      if (!isActive) return;
+      const btns = Array.from(group.querySelectorAll<HTMLElement>('[data-engine-url]'));
+      applyEngine(btns[Number(group.dataset.engineActive ?? 0)] ?? btns[0]);
+    });
+  }
+
+  function syncCarets() {
+    engineGroups.forEach((group) => {
+      if (group.classList.contains('invisible')) return;
+      const active = group.querySelector<HTMLElement>('.engine-btn.text-white');
+      if (active) positionCaret(group, active);
+    });
+  }
+
+  window.addEventListener('resize', syncCarets);
+  window.addEventListener('load', syncCarets);
+  document.fonts?.ready.then(syncCarets);
+  syncCarets();
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const query = input?.value.trim() ?? '';
+    if (!query) return;
+    window.open(action.replace('{q}', encodeURIComponent(query)), '_blank', 'noopener');
+  });
+
+  const groupEls = Array.from(document.querySelectorAll<HTMLElement>('[data-group]'));
+  const heroTabs = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-tab]'));
+
+  function filter() {
+    const keyword = (input?.value ?? '').trim().toLowerCase();
+    let visible = 0;
+
+    for (const card of cards) {
+      const matchKeyword = !keyword || (card.dataset.keywords ?? '').includes(keyword);
+      card.classList.toggle('hidden', !matchKeyword);
+      if (matchKeyword) visible += 1;
+    }
+
+    for (const section of sectionEls) {
+      section.classList.toggle('hidden', section.querySelectorAll('.site-card:not(.hidden)').length === 0);
+    }
+
+    for (const group of groupEls) {
+      group.classList.toggle('hidden', group.querySelectorAll('[data-section]:not(.hidden)').length === 0);
+    }
+
+    emptyState?.classList.toggle('hidden', visible > 0);
+    updateActiveGroup();
+  }
+
+  input?.addEventListener('input', filter);
+
+  function selectTab(index: number) {
+    heroTabs.forEach((el) => {
+      const isActive = Number(el.dataset.tabIndex) === index;
+      el.classList.toggle('text-white', isActive);
+      el.classList.toggle('text-white/55', !isActive);
+      const bar = el.querySelector('span');
+      bar?.classList.toggle('w-8', isActive);
+      bar?.classList.toggle('opacity-100', isActive);
+      bar?.classList.toggle('w-0', !isActive);
+      bar?.classList.toggle('opacity-0', !isActive);
+    });
+
+    showEngineGroup(index);
+  }
+
+  heroTabs.forEach((el) => {
+    el.addEventListener('click', () => selectTab(Number(el.dataset.tabIndex ?? 0)));
+  });
+
+
+  const sidebarGroups = Array.from(document.querySelectorAll<HTMLElement>('[data-sidebar-group]'));
+
+  function setActiveGroup(id: string | undefined) {
+    if (!id) return;
+    sidebarGroups.forEach((group) => {
+      const isActive = group.dataset.sidebarGroup === id;
+      group.classList.toggle('is-active', isActive);
+      const link = group.querySelector<HTMLElement>('.sidebar-link');
+      if (link?.hasAttribute('aria-expanded')) {
+        link.setAttribute('aria-expanded', String(isActive));
+      }
+    });
+  }
+
+  function updateActiveGroup() {
+    const threshold = 150;
+    let currentId = groupEls.find((el) => !el.classList.contains('hidden'))?.dataset.group;
+    for (const el of groupEls) {
+      if (el.classList.contains('hidden')) continue;
+      if (el.getBoundingClientRect().top - threshold <= 0) currentId = el.dataset.group;
+    }
+    setActiveGroup(currentId);
+  }
+
+  window.addEventListener('scroll', updateActiveGroup, { passive: true });
+  window.addEventListener('resize', updateActiveGroup);
+  window.addEventListener('load', updateActiveGroup);
+  updateActiveGroup();
+
+  document
+    .querySelectorAll<HTMLElement>('[data-sidebar-group] .sidebar-link, [data-sidebar-group] .sidebar-sub-link')
+    .forEach((link) => {
+      link.addEventListener('click', () => {
+        setActiveGroup(link.closest<HTMLElement>('[data-sidebar-group]')?.dataset.sidebarGroup);
+      });
+    });
+</script>

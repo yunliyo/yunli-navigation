@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import Header from '../../components/Header.astro';
+import FloatingActions from '../../components/FloatingActions.astro';
+import { getCollection, render } from 'astro:content';
+import { getConfig, getSectionsWithLinks, formatDate } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const config = getConfig();
+const { groups } = getSectionsWithLinks();
+---
+
+<Base title={post.data.title} description={post.data.description}>
+  <Sidebar config={config} groups={groups} />
+
+  <main class="lg:pl-[178px]">
+    <Header config={config} />
+
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('/hero.svg')" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/55" aria-hidden="true"></div>
+      <div class="relative">
+        <div class="px-4 pb-12 pt-10 sm:px-6 lg:px-8">
+          <a href="/posts" class="mb-4 inline-flex items-center gap-1.5 text-[12.5px] text-white/60 transition-colors hover:text-white">
+            <i class="fa-solid fa-angle-right rotate-180 text-[10px]" />
+            返回文章列表
+          </a>
+          <h1 class="text-[26px] font-bold leading-snug text-white">{post.data.title}</h1>
+          <div class="mt-2.5 flex flex-wrap items-center gap-3 text-[12.5px] text-white/60">
+            <span>{formatDate(post.data.date)}</span>
+            <span class="flex items-center gap-1.5">
+              <i class="fa-solid fa-tags text-[10px]" />
+              {post.data.tags.join(' · ')}
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-grid border-t border-line">
+      <div class="mx-auto max-w-[760px] px-4 py-8 sm:px-6">
+        <article class="card-shadow prose-yunli rounded-lg border border-line bg-card p-6">
+          <Content />
+        </article>
+        <footer class="mt-6 border-t border-line pt-5 text-[12.5px] text-muted">
+          <p>© {new Date().getFullYear()} {config.site.author} · {config.site.name}</p>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <FloatingActions />
+</Base>

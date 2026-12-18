@@ -1,0 +1,33 @@
+---
+import type { FriendLink } from '../lib/data';
+
+interface Props {
+  items: FriendLink[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="border-t border-line pt-6">
+  <div class="mb-3 flex items-center gap-2 text-muted">
+    <i class="fa-solid fa-link text-[12px]" aria-hidden="true" />
+    <h2 class="text-[13px] font-medium tracking-wide">友情链接</h2>
+  </div>
+
+  <div class="rounded-lg border border-line bg-card px-4 py-3.5">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+      {
+        items.map((item) => (
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[12.5px] text-ink/75 transition-colors hover:text-brand"
+          >
+            {item.name}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

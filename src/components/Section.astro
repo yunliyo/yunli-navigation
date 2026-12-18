@@ -1,0 +1,29 @@
+---
+import type { LinkItem } from '../lib/data';
+import SiteCard from './SiteCard.astro';
+
+interface Props {
+  id: string;
+  name: string;
+  icon: string;
+  tags: string[];
+  items: LinkItem[];
+}
+
+const { id, name, icon, tags, items } = Astro.props;
+---
+
+<section id={`section-${id}`} data-section={id} data-section-tags={tags.join(',')} class="scroll-mt-16">
+  <div class="mb-3 flex items-center gap-2 text-muted">
+    <i class={`fa-solid fa-${icon} text-[13px]`} aria-hidden="true" />
+    <h2 class="text-[13.5px] font-medium tracking-wide">{name}</h2>
+  </div>
+
+  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+    {
+      items.map((item) => (
+        <SiteCard item={item} />
+      ))
+    }
+  </div>
+</section>

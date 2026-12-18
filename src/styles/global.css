@@ -1,0 +1,270 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./icons.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --font-sans: "Noto Sans SC", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-sidebar: var(--sidebar);
+  --color-brand: var(--brand);
+}
+
+:root {
+  --page: #f2f3f5;
+  --card: #ffffff;
+  --line: #e5e7eb;
+  --ink: #1f2328;
+  --muted: #8b929d;
+  --sidebar: #ffffff;
+  --brand: #e64b3a;
+  --grid-line: rgba(0, 0, 0, 0.045);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --page: #12151a;
+  --card: #1b1f26;
+  --line: #272c34;
+  --ink: #e7e9ec;
+  --muted: #8f97a3;
+  --sidebar: #171a20;
+  --brand: #ff6b5a;
+  --grid-line: rgba(255, 255, 255, 0.035);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand) 26%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+@utility card-shadow {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+[data-theme="dark"] .card-shadow {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.no-transition * {
+  transition: none !important;
+}
+
+.sidebar-group {
+  position: relative;
+  margin-bottom: 2px;
+}
+
+.sidebar-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  color: var(--ink);
+}
+
+.sidebar-icon {
+  width: 18px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--ink) 58%, transparent);
+  transition: color 0.2s ease;
+}
+
+.sidebar-label {
+  letter-spacing: 0.01em;
+}
+
+.sidebar-chevron {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 10px;
+  color: color-mix(in srgb, var(--ink) 38%, transparent);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-group.is-active .sidebar-link {
+  color: var(--brand);
+}
+
+.sidebar-group.is-active .sidebar-link:hover {
+  background: transparent;
+}
+
+.sidebar-group.is-active .sidebar-icon,
+.sidebar-group.is-active .sidebar-chevron {
+  color: var(--brand);
+}
+
+.sidebar-group.is-active .sidebar-chevron {
+  transform: rotate(90deg);
+}
+
+.sidebar-sub {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.28s ease;
+}
+
+.sidebar-group.is-active .sidebar-sub {
+  max-height: 420px;
+}
+
+.sidebar-sub-inner {
+  padding: 2px 0 8px;
+}
+
+.sidebar-sub-link {
+  display: block;
+  padding: 10px 12px 10px 40px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 68%, transparent);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.sidebar-sub-link:hover {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  color: var(--brand);
+}
+
+.prose-yunli {
+  font-size: 14px;
+  line-height: 1.85;
+  color: color-mix(in srgb, var(--ink) 88%, transparent);
+}
+
+.prose-yunli h2 {
+  margin: 1.4em 0 0.6em;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.prose-yunli h3 {
+  margin: 1.2em 0 0.5em;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.prose-yunli p,
+.prose-yunli ul,
+.prose-yunli ol {
+  margin: 0.8em 0;
+}
+
+.prose-yunli ul,
+.prose-yunli ol {
+  padding-left: 1.4em;
+}
+
+.prose-yunli ul {
+  list-style: disc;
+}
+
+.prose-yunli ol {
+  list-style: decimal;
+}
+
+.prose-yunli li {
+  margin: 0.35em 0;
+}
+
+.prose-yunli strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.prose-yunli a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-yunli code {
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--muted) 18%, transparent);
+  font-size: 0.9em;
+}
+
+.prose-yunli pre {
+  margin: 1em 0;
+  padding: 0.9em 1em;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.prose-yunli pre code {
+  padding: 0;
+  background: none;
+}
+
+.prose-yunli blockquote {
+  margin: 1em 0;
+  padding-left: 0.9em;
+  border-left: 3px solid color-mix(in srgb, var(--brand) 45%, transparent);
+  color: var(--muted);
+}
+
+.prose-yunli > :first-child {
+  margin-top: 0;
+}

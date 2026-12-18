@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import Header from '../../components/Header.astro';
+import FloatingActions from '../../components/FloatingActions.astro';
+import { getCollection } from 'astro:content';
+import { formatDate, getConfig, getSectionsWithLinks } from '../../lib/data';
+
+const config = getConfig();
+const { groups } = getSectionsWithLinks();
+const posts = (await getCollection('posts')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<Base title="文章" description={config.site.description}>
+  <Sidebar config={config} groups={groups} />
+
+  <main class="lg:pl-[178px]">
+    <Header config={config} />
+
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('/hero.svg')" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/55" aria-hidden="true"></div>
+      <div class="relative">
+        <div class="px-4 pb-12 pt-10 sm:px-6 lg:px-8">
+          <h1 class="text-[26px] font-bold text-white">文章</h1>
+          <p class="mt-2 text-[13.5px] text-white/70">记录与这个导航站相关的一些想法</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-grid border-t border-line">
+      <div class="mx-auto max-w-[760px] space-y-3 px-4 py-8 sm:px-6">
+        {
+          posts.map((post) => (
+            <a
+              href={`/posts/${post.id}`}
+              class="card-shadow block rounded-lg border border-line bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-brand/40"
+            >
+              <h2 class="text-[15px] font-semibold text-ink">{post.data.title}</h2>
+              <p class="mt-1.5 text-[12.5px] leading-6 text-muted">{post.data.description}</p>
+              <div class="mt-2.5 flex items-center gap-3 text-[11.5px] text-muted">
+                <span>{formatDate(post.data.date)}</span>
+                <span class="flex items-center gap-1.5">
+                  <i class="fa-solid fa-tags text-[10px]" />
+                  {post.data.tags.join(' · ')}
+                </span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </main>
+
+  <FloatingActions />
+</Base>

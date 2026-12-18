@@ -1,0 +1,109 @@
+/* 由 scripts/subset-fonts.mjs 自动生成，请勿手动修改 */
+@font-face {
+  font-family: "Font Awesome 6 Free";
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url("/fonts/fa-solid-subset.woff2") format("woff2");
+  unicode-range: U+F002,U+F005,U+F013,U+F015,U+F02C-F02D,U+F03D-F03E,U+F05A,U+F075,U+F077,U+F086,U+F0B1,U+F0C1,U+F0C9,U+F105,U+F107,U+F11B,U+F120-F121,U+F185-F186,U+F19D,U+F1D8,U+F1EA,U+F233,U+F254,U+F304,U+F471,U+F518,U+F53F,U+F5AD,U+F7B6,U+F7D9;
+}
+
+@font-face {
+  font-family: "Font Awesome 6 Free";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("/fonts/fa-regular-subset.woff2") format("woff2");
+  unicode-range: U+F005,U+F03E,U+F075,U+F086,U+F185-F186,U+F1D8,U+F1EA,U+F254;
+}
+
+@font-face {
+  font-family: "Font Awesome 6 Brands";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("/fonts/fa-brands-subset.woff2") format("woff2");
+  unicode-range: U+E07C-E07D,U+E3D9,U+F09B,U+F16C,U+F17D,U+F1A0,U+F1B4,U+F1B6,U+F1D7,U+F296,U+F375,U+F395,U+F3D3-F3D4,U+F3E2,U+F41B,U+F41F,U+F4F7,U+F799,U+F7D3;
+}
+
+.fa-solid,.fa-regular,.fa-brands{display:inline-block;font-style:normal;font-variant:normal;line-height:1;text-rendering:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.fa-solid{font-family:"Font Awesome 6 Free";font-weight:900}
+.fa-solid.fa-angle-down::before{content:"\f107"}
+.fa-solid.fa-angle-right::before{content:"\f105"}
+.fa-solid.fa-bars::before{content:"\f0c9"}
+.fa-solid.fa-navicon::before{content:"\f0c9"}
+.fa-solid.fa-book::before{content:"\f02d"}
+.fa-solid.fa-book-open::before{content:"\f518"}
+.fa-solid.fa-briefcase::before{content:"\f0b1"}
+.fa-solid.fa-chevron-up::before{content:"\f077"}
+.fa-solid.fa-circle-info::before{content:"\f05a"}
+.fa-solid.fa-info-circle::before{content:"\f05a"}
+.fa-solid.fa-code::before{content:"\f121"}
+.fa-solid.fa-comment::before{content:"\f075"}
+.fa-solid.fa-comments::before{content:"\f086"}
+.fa-solid.fa-dna::before{content:"\f471"}
+.fa-solid.fa-gamepad::before{content:"\f11b"}
+.fa-solid.fa-gear::before{content:"\f013"}
+.fa-solid.fa-cog::before{content:"\f013"}
+.fa-solid.fa-graduation-cap::before{content:"\f19d"}
+.fa-solid.fa-mortar-board::before{content:"\f19d"}
+.fa-solid.fa-hourglass::before{content:"\f254"}
+.fa-solid.fa-hourglass-empty::before{content:"\f254"}
+.fa-solid.fa-house::before{content:"\f015"}
+.fa-solid.fa-home::before{content:"\f015"}
+.fa-solid.fa-home-alt::before{content:"\f015"}
+.fa-solid.fa-home-lg-alt::before{content:"\f015"}
+.fa-solid.fa-image::before{content:"\f03e"}
+.fa-solid.fa-link::before{content:"\f0c1"}
+.fa-solid.fa-chain::before{content:"\f0c1"}
+.fa-solid.fa-magnifying-glass::before{content:"\f002"}
+.fa-solid.fa-search::before{content:"\f002"}
+.fa-solid.fa-moon::before{content:"\f186"}
+.fa-solid.fa-mug-hot::before{content:"\f7b6"}
+.fa-solid.fa-newspaper::before{content:"\f1ea"}
+.fa-solid.fa-palette::before{content:"\f53f"}
+.fa-solid.fa-paper-plane::before{content:"\f1d8"}
+.fa-solid.fa-pen::before{content:"\f304"}
+.fa-solid.fa-pen-nib::before{content:"\f5ad"}
+.fa-solid.fa-screwdriver-wrench::before{content:"\f7d9"}
+.fa-solid.fa-tools::before{content:"\f7d9"}
+.fa-solid.fa-server::before{content:"\f233"}
+.fa-solid.fa-star::before{content:"\f005"}
+.fa-solid.fa-sun::before{content:"\f185"}
+.fa-solid.fa-tags::before{content:"\f02c"}
+.fa-solid.fa-terminal::before{content:"\f120"}
+.fa-solid.fa-video::before{content:"\f03d"}
+.fa-solid.fa-video-camera::before{content:"\f03d"}
+.fa-regular{font-family:"Font Awesome 6 Free";font-weight:400}
+.fa-regular.fa-comment::before{content:"\f075"}
+.fa-regular.fa-comments::before{content:"\f086"}
+.fa-regular.fa-hourglass::before{content:"\f254"}
+.fa-regular.fa-hourglass-empty::before{content:"\f254"}
+.fa-regular.fa-image::before{content:"\f03e"}
+.fa-regular.fa-moon::before{content:"\f186"}
+.fa-regular.fa-newspaper::before{content:"\f1ea"}
+.fa-regular.fa-paper-plane::before{content:"\f1d8"}
+.fa-regular.fa-star::before{content:"\f005"}
+.fa-regular.fa-sun::before{content:"\f185"}
+.fa-brands{font-family:"Font Awesome 6 Brands";font-weight:400}
+.fa-brands.fa-aws::before{content:"\f375"}
+.fa-brands.fa-behance::before{content:"\f1b4"}
+.fa-brands.fa-bilibili::before{content:"\e3d9"}
+.fa-brands.fa-cloudflare::before{content:"\e07d"}
+.fa-brands.fa-docker::before{content:"\f395"}
+.fa-brands.fa-dribbble::before{content:"\f17d"}
+.fa-brands.fa-figma::before{content:"\f799"}
+.fa-brands.fa-github::before{content:"\f09b"}
+.fa-brands.fa-gitlab::before{content:"\f296"}
+.fa-brands.fa-google::before{content:"\f1a0"}
+.fa-brands.fa-node-js::before{content:"\f3d3"}
+.fa-brands.fa-npm::before{content:"\f3d4"}
+.fa-brands.fa-python::before{content:"\f3e2"}
+.fa-brands.fa-r-project::before{content:"\f4f7"}
+.fa-brands.fa-react::before{content:"\f41b"}
+.fa-brands.fa-sourcetree::before{content:"\f7d3"}
+.fa-brands.fa-stack-overflow::before{content:"\f16c"}
+.fa-brands.fa-steam::before{content:"\f1b6"}
+.fa-brands.fa-unsplash::before{content:"\e07c"}
+.fa-brands.fa-vuejs::before{content:"\f41f"}
+.fa-brands.fa-weixin::before{content:"\f1d7"}

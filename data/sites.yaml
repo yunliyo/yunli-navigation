@@ -1,0 +1,123 @@
+groups:
+  - id: author
+    name: 作者站点
+    icon: pen-nib
+    sections:
+      - author
+  - id: common
+    name: 常用推荐
+    icon: star
+    sections:
+      - common
+  - id: code
+    name: 程序代码
+    icon: code
+    sections:
+      - dev
+      - frontend
+  - id: work
+    name: 工作职场
+    icon: briefcase
+    sections:
+      - jobs
+  - id: research
+    name: 生信科研
+    icon: hourglass
+    sections:
+      - bio
+      - academic
+  - id: study
+    name: 教育学习
+    icon: graduation-cap
+    sections:
+      - learn
+  - id: fun
+    name: 悠闲娱乐
+    icon: mug-hot
+    sections:
+      - video
+      - game
+  - id: forum
+    name: 社区论坛
+    icon: comments
+    sections:
+      - news
+  - id: tools
+    name: 工具集合
+    icon: screwdriver-wrench
+    sections:
+      - office
+      - cloud
+  - id: media
+    name: 素材资源
+    icon: image
+    sections:
+      - images
+      - fonts
+      - designres
+
+sections:
+  - id: author
+    name: 作者站点
+    icon: pen-nib
+    tags: [常用, 社区]
+  - id: common
+    name: 常用推荐
+    icon: comment
+    tags: [常用, 搜索, 工具, 社区]
+  - id: dev
+    name: 开发工具
+    icon: code
+    tags: [常用, 工具, 社区]
+  - id: frontend
+    name: 前端生态
+    icon: terminal
+    tags: [工具, 社区]
+  - id: jobs
+    name: 求职招聘
+    icon: briefcase
+    tags: [求职]
+  - id: bio
+    name: 生物信息
+    icon: dna
+    tags: [常用, 搜索, 工具]
+  - id: academic
+    name: 学术出版
+    icon: book
+    tags: [搜索, 工具]
+  - id: learn
+    name: 在线学习
+    icon: graduation-cap
+    tags: [生活, 求职]
+  - id: video
+    name: 影视音乐
+    icon: video
+    tags: [生活]
+  - id: game
+    name: 游戏娱乐
+    icon: gamepad
+    tags: [生活]
+  - id: news
+    name: 科技资讯
+    icon: newspaper
+    tags: [社区, 生活]
+  - id: office
+    name: 办公学习
+    icon: book-open
+    tags: [常用, 工具, 生活]
+  - id: cloud
+    name: 云服务器
+    icon: server
+    tags: [常用, 工具]
+  - id: images
+    name: 图片素材
+    icon: image
+    tags: [工具]
+  - id: fonts
+    name: 图标字体
+    icon: palette
+    tags: [工具]
+  - id: designres
+    name: 设计资源
+    icon: pen
+    tags: [工具, 社区]

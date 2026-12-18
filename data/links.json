@@ -1,0 +1,153 @@
+{
+  "author": [
+    { "title": "作者博客", "desc": "记录学习与生活的地方。", "url": "/posts", "text": "博", "color": "#e64b3a", "tags": ["常用", "社区"] },
+    { "title": "关于本站", "desc": "项目说明与联系方式。", "url": "/about", "text": "关", "color": "#4b6cf2", "tags": ["常用", "工具"] },
+    { "title": "网站提交", "desc": "推荐你喜欢的站点。", "url": "/about#submit", "text": "提", "color": "#1b9e77", "tags": ["常用", "工具"] },
+    { "title": "友情链接", "desc": "互换友链，共同成长。", "url": "/about#links", "text": "链", "color": "#f59e0b", "tags": ["常用", "社区"] }
+  ],
+  "common": [
+    { "title": "语雀", "desc": "专业的云端知识库。", "url": "https://www.yuque.com", "text": "语", "color": "#00b96b", "tags": ["常用", "工具", "社区"] },
+    { "title": "QQ 邮箱", "desc": "腾讯 QQ 邮箱。", "url": "https://mail.qq.com", "text": "邮", "color": "#ff9d2e", "tags": ["常用", "工具"] },
+    { "title": "开源中国", "desc": "中文开源技术交流社区。", "url": "https://www.oschina.net", "text": "OS", "color": "#2bb24c", "tags": ["常用", "社区"] },
+    { "title": "公众号平台", "desc": "再小的个体也有自己的品牌。", "url": "https://mp.weixin.qq.com", "brand": "weixin", "color": "#07c160", "tags": ["常用", "工具", "社区"] },
+    { "title": "GitHub", "desc": "GitHub 开源社区。", "url": "https://github.com", "brand": "github", "color": "#24292f", "tags": ["常用", "工具", "社区"] },
+    { "title": "搜狗微信", "desc": "搜狗微信搜索，一搜即达。", "url": "https://weixin.sogou.com", "brand": "weixin", "color": "#e64b3a", "tags": ["常用", "搜索"] },
+    { "title": "知乎", "desc": "知乎社区。", "url": "https://www.zhihu.com", "text": "知", "color": "#0084ff", "tags": ["常用", "社区", "生活"] },
+    { "title": "V2EX", "desc": "V2EX 创意工作者的社区。", "url": "https://www.v2ex.com", "text": "V2", "color": "#3b4351", "tags": ["常用", "社区"] },
+    { "title": "关注我们", "desc": "微信公众号：BioIT 爱好者！", "url": "/about#contact", "brand": "weixin", "color": "#d0021b", "tags": ["常用", "社区"] }
+  ],
+  "bio": [
+    { "title": "NCBI", "desc": "National Center for Biotechnology Information", "url": "https://www.ncbi.nlm.nih.gov", "text": "NCBI", "color": "#1c4f9c", "tags": ["常用", "搜索", "工具"] },
+    { "title": "Bioconda", "desc": "Bioconda :: Anaconda.org。", "url": "https://bioconda.github.io", "text": "C", "color": "#43b02a", "tags": ["常用", "工具"] },
+    { "title": "CPAN", "desc": "Search the CPAN。", "url": "https://metacpan.org", "text": "CPAN", "color": "#b8231c", "tags": ["搜索", "工具"] },
+    { "title": "Galaxy Project", "desc": "Galaxy Community Hub。", "url": "https://galaxyproject.org", "text": "Galaxy", "color": "#2c3e50", "tags": ["常用", "工具"] },
+    { "title": "R Project", "desc": "https://www.r-project.org", "url": "https://www.r-project.org", "brand": "r-project", "color": "#276dc3", "tags": ["常用", "工具"] },
+    { "title": "Bioconductor", "desc": "http://www.bioconductor.org", "url": "https://www.bioconductor.org", "text": "B", "color": "#1a5fa8", "tags": ["常用", "工具"] },
+    { "title": "Ensembl", "desc": "Ensembl Genome Browser。", "url": "https://www.ensembl.org", "text": "E", "color": "#0b6ea8", "tags": ["搜索", "工具"] },
+    { "title": "UniProt", "desc": "Universal Protein Resource。", "url": "https://www.uniprot.org", "text": "U", "color": "#1f6fb2", "tags": ["搜索", "工具"] },
+    { "title": "PubMed", "desc": "生物医学文献数据库。", "url": "https://pubmed.ncbi.nlm.nih.gov", "text": "PM", "color": "#326295", "tags": ["搜索", "工具"] },
+    { "title": "Addgene", "desc": "质粒共享与分发平台。", "url": "https://www.addgene.org", "text": "A", "color": "#e8452b", "tags": ["工具"] },
+    { "title": "AlphaFold", "desc": "蛋白质结构预测。", "url": "https://alphafold.ebi.ac.uk", "text": "AF", "color": "#0057b8", "tags": ["工具"] },
+    { "title": "Snakemake", "desc": "可复现的分析流程工作流。", "url": "https://snakemake.github.io", "text": "S", "color": "#1b9e77", "tags": ["工具"] }
+  ],
+  "cloud": [
+    { "title": "阿里云", "desc": "上云就上阿里云。", "url": "https://www.aliyun.com", "text": "云", "color": "#ff6a00", "tags": ["常用", "工具"] },
+    { "title": "腾讯云", "desc": "产业智变，云启未来。", "url": "https://cloud.tencent.com", "text": "腾讯", "color": "#0052d9", "tags": ["常用", "工具"] },
+    { "title": "华为云", "desc": "提供云计算服务+智能，见未来-华…", "url": "https://www.huaweicloud.com", "text": "华为", "color": "#c7000b", "tags": ["常用", "工具"] },
+    { "title": "云锋科技", "desc": "你的生物科研好选择。", "url": "https://www.yunfengtech.com", "text": "云锋", "color": "#2f6fe4", "tags": ["工具"] },
+    { "title": "极云普惠云电脑", "desc": "云电脑=云游戏+手机变电脑软件。", "url": "https://www.jiyun.com", "text": "极云", "color": "#2d8cf0", "tags": ["工具", "生活"] },
+    { "title": "青椒云", "desc": "云桌面-一站式云电脑服务平台。", "url": "https://www.qingjiaocloud.com", "text": "青", "color": "#21b47b", "tags": ["工具"] },
+    { "title": "Cloudflare", "desc": "全球 CDN 与边缘计算网络。", "url": "https://www.cloudflare.com", "brand": "cloudflare", "color": "#f38020", "tags": ["常用", "工具"] },
+    { "title": "Vercel", "desc": "前端部署与边缘网络平台。", "url": "https://vercel.com", "text": "▲", "color": "#000000", "tags": ["工具"] },
+    { "title": "AWS", "desc": "亚马逊云科技。", "url": "https://aws.amazon.com", "brand": "aws", "color": "#232f3e", "tags": ["工具"] }
+  ],
+  "office": [
+    { "title": "有道词典", "desc": "免费，即时的多语种在线翻译。", "url": "https://dict.youdao.com", "text": "有道", "color": "#e02e24", "tags": ["常用", "工具", "生活"] },
+    { "title": "有道翻译", "desc": "有道翻译。", "url": "https://fanyi.youdao.com", "text": "有道", "color": "#e02e24", "tags": ["常用", "工具"] },
+    { "title": "谷歌翻译", "desc": "谷歌翻译。", "url": "https://translate.google.com", "brand": "google", "color": "#4285f4", "tags": ["常用", "工具"] },
+    { "title": "ProcessOn", "desc": "免费在线作图，实时协作。", "url": "https://www.processon.com", "text": "On", "color": "#3a7bd5", "tags": ["常用", "工具"] },
+    { "title": "腾讯文档", "desc": "多人实时协作在线文档。", "url": "https://docs.qq.com", "text": "文档", "color": "#00a4ff", "tags": ["常用", "工具"] },
+    { "title": "飞书", "desc": "先进团队，先用飞书。", "url": "https://www.feishu.cn", "text": "飞", "color": "#3370ff", "tags": ["常用", "工具"] },
+    { "title": "Notion", "desc": "笔记、文档与项目管理一体。", "url": "https://www.notion.so", "text": "N", "color": "#000000", "tags": ["工具"] },
+    { "title": "石墨文档", "desc": "云端 Office 协作套件。", "url": "https://shimo.im", "text": "石墨", "color": "#0f6ee5", "tags": ["工具"] },
+    { "title": "金山文档", "desc": "在线表格与文档协作。", "url": "https://www.kdocs.cn", "text": "WPS", "color": "#d5462a", "tags": ["工具"] }
+  ],
+  "academic": [
+    { "title": "Google Scholar", "desc": "谷歌学术，文献检索。", "url": "https://scholar.google.com", "brand": "google", "color": "#4285f4", "tags": ["搜索", "工具"] },
+    { "title": "中国知网", "desc": "CNKI 学术期刊全文数据库。", "url": "https://www.cnki.net", "text": "知网", "color": "#c0392b", "tags": ["搜索", "工具"] },
+    { "title": "Web of Science", "desc": "全球学术文献引文索引。", "url": "https://www.webofscience.com", "text": "WoS", "color": "#1a4a7a", "tags": ["搜索", "工具"] },
+    { "title": "arXiv", "desc": "预印本文献库。", "url": "https://arxiv.org", "text": "arXiv", "color": "#b31b1b", "tags": ["搜索", "工具"] },
+    { "title": "bioRxiv", "desc": "生命科学预印本平台。", "url": "https://www.biorxiv.org", "text": "bio", "color": "#2e6da4", "tags": ["搜索", "工具"] },
+    { "title": "Zotero", "desc": "开源文献管理工具。", "url": "https://www.zotero.org", "text": "Z", "color": "#a6120d", "tags": ["工具"] },
+    { "title": "Overleaf", "desc": "在线 LaTeX 协作编辑。", "url": "https://www.overleaf.com", "text": "TeX", "color": "#138a07", "tags": ["工具"] },
+    { "title": "ORCID", "desc": "科研人员唯一身份标识。", "url": "https://orcid.org", "text": "iD", "color": "#a6ce39", "tags": ["工具"] },
+    { "title": "ResearchGate", "desc": "科研社交与成果分享。", "url": "https://www.researchgate.net", "text": "RG", "color": "#00d0af", "tags": ["社区"] }
+  ],
+  "video": [
+    { "title": "哔哩哔哩", "desc": "年轻人的潮流文化娱乐社区。", "url": "https://www.bilibili.com", "brand": "bilibili", "color": "#fb7299", "tags": ["生活", "社区"] },
+    { "title": "腾讯视频", "desc": "视频内容的综合平台。", "url": "https://v.qq.com", "text": "腾讯", "color": "#ff6022", "tags": ["生活"] },
+    { "title": "爱奇艺", "desc": "高清正版视频在线观看。", "url": "https://www.iqiyi.com", "text": "爱", "color": "#00be06", "tags": ["生活"] },
+    { "title": "优酷", "desc": "视频服务平台。", "url": "https://www.youku.com", "text": "优酷", "color": "#1a9af5", "tags": ["生活"] },
+    { "title": "YouTube", "desc": "全球视频分享平台。", "url": "https://www.youtube.com", "text": "▶", "color": "#ff0000", "tags": ["生活"] },
+    { "title": "网易云音乐", "desc": "音乐社区与歌单推荐。", "url": "https://music.163.com", "text": "♫", "color": "#c20c0c", "tags": ["生活"] },
+    { "title": "Spotify", "desc": "全球流媒体音乐平台。", "url": "https://open.spotify.com", "text": "♫", "color": "#1db954", "tags": ["生活"] },
+    { "title": "豆瓣电影", "desc": "影评、评分与片单。", "url": "https://movie.douban.com", "text": "豆瓣", "color": "#2e963d", "tags": ["生活", "社区"] }
+  ],
+  "game": [
+    { "title": "Steam", "desc": "全球最大的 PC 游戏平台。", "url": "https://store.steampowered.com", "brand": "steam", "color": "#1b2838", "tags": ["生活"] },
+    { "title": "Epic Games", "desc": "每周免费游戏与商店。", "url": "https://store.epicgames.com", "text": "Epic", "color": "#2a2a2a", "tags": ["生活"] },
+    { "title": "米游社", "desc": "米哈游游戏社区。", "url": "https://www.miyoushe.com", "text": "米", "color": "#4a9bf5", "tags": ["生活", "社区"] },
+    { "title": "TapTap", "desc": "发现好游戏。", "url": "https://www.taptap.cn", "text": "Tap", "color": "#12b7f5", "tags": ["生活", "社区"] },
+    { "title": "游民星空", "desc": "单机游戏门户与评测。", "url": "https://www.gamersky.com", "text": "游民", "color": "#0b5ca8", "tags": ["生活"] },
+    { "title": "itch.io", "desc": "独立游戏发布平台。", "url": "https://itch.io", "text": "itch", "color": "#fa5c5c", "tags": ["生活"] }
+  ],
+  "images": [
+    { "title": "Unsplash", "desc": "高质量免费摄影图库。", "url": "https://unsplash.com", "brand": "unsplash", "color": "#111111", "tags": ["工具"] },
+    { "title": "Pexels", "desc": "免费图片与视频素材。", "url": "https://www.pexels.com", "text": "P", "color": "#05a081", "tags": ["工具"] },
+    { "title": "Pixabay", "desc": "免费图片、插画与视频。", "url": "https://pixabay.com", "text": "Px", "color": "#2ec66d", "tags": ["工具"] },
+    { "title": "阿里图标库", "desc": "Iconfont 矢量图标库。", "url": "https://www.iconfont.cn", "text": "icon", "color": "#ff6a00", "tags": ["常用", "工具"] },
+    { "title": "Icons8", "desc": "图标、插画与照片素材。", "url": "https://icons8.com", "text": "8", "color": "#1fb141", "tags": ["工具"] },
+    { "title": "Freepik", "desc": "矢量素材与设计模板。", "url": "https://www.freepik.com", "text": "F", "color": "#e8452b", "tags": ["工具"] }
+  ],
+  "fonts": [
+    { "title": "Google Fonts", "desc": "免费开源字体库。", "url": "https://fonts.google.com", "brand": "google", "color": "#4285f4", "tags": ["工具"] },
+    { "title": "Font Awesome", "desc": "项目内置离线图标字体。", "url": "https://fontawesome.com", "text": "FA", "color": "#528dd7", "tags": ["工具"] },
+    { "title": "Noto Fonts", "desc": "覆盖多语种的开源字体。", "url": "https://fonts.google.com/noto", "text": "No", "color": "#1a73e8", "tags": ["工具"] },
+    { "title": "字体天下", "desc": "中文字体下载与预览。", "url": "https://www.fonts.net.cn", "text": "字", "color": "#7a5af8", "tags": ["工具"] },
+    { "title": "IcoMoon", "desc": "自定义图标字体生成器。", "url": "https://icomoon.io", "text": "Ico", "color": "#1e1e1e", "tags": ["工具"] }
+  ],
+  "dev": [
+    { "title": "GitHub", "desc": "代码托管与协作平台。", "url": "https://github.com", "brand": "github", "color": "#24292f", "tags": ["常用", "工具", "社区"] },
+    { "title": "GitLab", "desc": "一体化 DevOps 平台。", "url": "https://gitlab.com", "brand": "gitlab", "color": "#fc6d26", "tags": ["工具"] },
+    { "title": "Gitee", "desc": "国内代码托管平台。", "url": "https://gitee.com", "text": "Gitee", "color": "#c71d23", "tags": ["常用", "工具"] },
+    { "title": "Docker Hub", "desc": "容器镜像仓库。", "url": "https://hub.docker.com", "brand": "docker", "color": "#2496ed", "tags": ["常用", "工具"] },
+    { "title": "npm", "desc": "JavaScript 包管理仓库。", "url": "https://www.npmjs.com", "brand": "npm", "color": "#cb3837", "tags": ["常用", "工具"] },
+    { "title": "Stack Overflow", "desc": "程序员问答社区。", "url": "https://stackoverflow.com", "brand": "stack-overflow", "color": "#f48024", "tags": ["社区", "工具"] },
+    { "title": "掘金", "desc": "面向开发者的技术社区。", "url": "https://juejin.cn", "text": "掘", "color": "#1e80ff", "tags": ["社区", "工具"] },
+    { "title": "Python", "desc": "Python 官方文档与下载。", "url": "https://www.python.org", "brand": "python", "color": "#3776ab", "tags": ["工具"] },
+    { "title": "VS Code", "desc": "轻量而强大的代码编辑器。", "url": "https://code.visualstudio.com", "text": "VS", "color": "#007acc", "tags": ["常用", "工具"] },
+    { "title": "Sourcetree", "desc": "免费的 Git 图形客户端。", "url": "https://www.sourcetreeapp.com", "brand": "sourcetree", "color": "#0052cc", "tags": ["工具"] }
+  ],
+  "frontend": [
+    { "title": "MDN Web Docs", "desc": "Web 技术权威文档。", "url": "https://developer.mozilla.org", "text": "MDN", "color": "#000000", "tags": ["常用", "工具"] },
+    { "title": "React", "desc": "用于构建用户界面的库。", "url": "https://react.dev", "brand": "react", "color": "#087ea4", "tags": ["工具"] },
+    { "title": "Vue.js", "desc": "渐进式 JavaScript 框架。", "url": "https://cn.vuejs.org", "brand": "vuejs", "color": "#41b883", "tags": ["常用", "工具"] },
+    { "title": "Astro", "desc": "内容驱动的现代站点框架。", "url": "https://astro.build", "text": "A", "color": "#ff5d01", "tags": ["工具"] },
+    { "title": "TailwindCSS", "desc": "原子化 CSS 框架。", "url": "https://tailwindcss.com", "text": "T", "color": "#06b6d4", "tags": ["工具"] },
+    { "title": "Node.js", "desc": "服务端 JavaScript 运行时。", "url": "https://nodejs.org", "brand": "node-js", "color": "#5fa04e", "tags": ["工具"] },
+    { "title": "TypeScript", "desc": "JavaScript 的类型化超集。", "url": "https://www.typescriptlang.org", "text": "TS", "color": "#3178c6", "tags": ["工具"] },
+    { "title": "Can I use", "desc": "浏览器特性兼容性查询。", "url": "https://caniuse.com", "text": "Can", "color": "#1b9e77", "tags": ["工具"] }
+  ],
+  "designres": [
+    { "title": "Figma", "desc": "在线协作设计工具。", "url": "https://www.figma.com", "brand": "figma", "color": "#a259ff", "tags": ["常用", "工具"] },
+    { "title": "Dribbble", "desc": "设计师作品展示社区。", "url": "https://dribbble.com", "brand": "dribbble", "color": "#ea4c89", "tags": ["社区", "工具"] },
+    { "title": "Behance", "desc": "创意作品集平台。", "url": "https://www.behance.net", "brand": "behance", "color": "#1769ff", "tags": ["社区", "工具"] },
+    { "title": "站酷", "desc": "中文设计师社区。", "url": "https://www.zcool.com.cn", "text": "站酷", "color": "#ffc300", "tags": ["社区"] },
+    { "title": "Coolors", "desc": "快速生成配色方案。", "url": "https://coolors.co", "text": "C", "color": "#0066ff", "tags": ["工具"] },
+    { "title": "Framer", "desc": "交互式网站设计发布。", "url": "https://www.framer.com", "text": "Fr", "color": "#0055ff", "tags": ["工具"] }
+  ],
+  "news": [
+    { "title": "36氪", "desc": "科技商业资讯与洞察。", "url": "https://36kr.com", "text": "36", "color": "#0f7cf0", "tags": ["社区", "生活"] },
+    { "title": "少数派", "desc": "高效工作与品质生活。", "url": "https://sspai.com", "text": "少", "color": "#d71a1b", "tags": ["社区", "生活"] },
+    { "title": "InfoQ", "desc": "软件开发与架构资讯。", "url": "https://www.infoq.cn", "text": "IQ", "color": "#0b5fff", "tags": ["社区", "工具"] },
+    { "title": "Solidot", "desc": "奇客的资讯与讨论。", "url": "https://www.solidot.org", "text": "S", "color": "#2b6cb0", "tags": ["社区"] },
+    { "title": "Hacker News", "desc": "技术与创业新闻聚合。", "url": "https://news.ycombinator.com", "text": "Y", "color": "#ff6600", "tags": ["社区", "工具"] },
+    { "title": "虎嗅", "desc": "商业与科技深度报道。", "url": "https://www.huxiu.com", "text": "虎", "color": "#e50012", "tags": ["社区", "生活"] }
+  ],
+  "learn": [
+    { "title": "Coursera", "desc": "全球名校在线课程。", "url": "https://www.coursera.org", "text": "C", "color": "#0056d2", "tags": ["生活", "求职"] },
+    { "title": "慕课网", "desc": "IT 技能在线学习平台。", "url": "https://www.imooc.com", "text": "慕", "color": "#1e9e2e", "tags": ["生活", "求职"] },
+    { "title": "中国大学 MOOC", "desc": "国内高校公开课程。", "url": "https://www.icourse163.org", "text": "MOOC", "color": "#0d5fae", "tags": ["生活"] },
+    { "title": "freeCodeCamp", "desc": "免费编程实战课程。", "url": "https://www.freecodecamp.org", "text": "fCC", "color": "#0a0a23", "tags": ["生活", "求职"] },
+    { "title": "LeetCode", "desc": "算法题库与面试准备。", "url": "https://leetcode.cn", "text": "LC", "color": "#ffa116", "tags": ["求职", "工具"] },
+    { "title": "B 站学习区", "desc": "海量免费视频教程。", "url": "https://www.bilibili.com/v/knowledge", "brand": "bilibili", "color": "#fb7299", "tags": ["生活"] }
+  ],
+  "jobs": [
+    { "title": "BOSS 直聘", "desc": "直聊模式招聘平台。", "url": "https://www.zhipin.com", "text": "BOSS", "color": "#00bebd", "tags": ["求职"] },
+    { "title": "拉勾", "desc": "互联网行业招聘。", "url": "https://www.lagou.com", "text": "拉勾", "color": "#00c8a8", "tags": ["求职"] },
+    { "title": "猎聘", "desc": "中高端人才职业平台。", "url": "https://www.liepin.com", "text": "猎", "color": "#1e5fd8", "tags": ["求职"] },
+    { "title": "牛客网", "desc": "求职题库与面经社区。", "url": "https://www.nowcoder.com", "text": "牛", "color": "#2e7d32", "tags": ["求职", "社区"] },
+    { "title": "LinkedIn", "desc": "全球职业社交网络。", "url": "https://www.linkedin.com", "text": "in", "color": "#0a66c2", "tags": ["求职", "社区"] },
+    { "title": "GitHub Jobs", "desc": "技术岗位机会。", "url": "https://github.com/explore", "brand": "github", "color": "#24292f", "tags": ["求职"] }
+  ]
+}

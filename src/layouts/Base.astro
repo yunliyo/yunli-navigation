@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+import { getConfig } from '../lib/data';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const config = getConfig();
+const fullTitle = title ? `${title} · ${config.site.name}` : `${config.site.name} · 一个轻巧干净的导航站`;
+const metaDescription = description ?? config.site.description;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={metaDescription} />
+    <meta name="theme-color" content="#12151a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{fullTitle}</title>
+    <script is:inline>
+      (function () {
+        var KEY = 'yunli-theme';
+        var stored = null;
+        try {
+          stored = localStorage.getItem(KEY);
+        } catch (e) {}
+        var hour = new Date().getHours();
+        var auto = hour < 6 || hour >= 18 ? 'dark' : 'light';
+        var theme = stored === 'dark' || stored === 'light' ? stored : auto;
+        var root = document.documentElement;
+        root.setAttribute('data-theme', theme);
+        root.classList.add('no-transition');
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            root.classList.remove('no-transition');
+          });
+        });
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-page text-ink antialiased">
+    <slot />
+  </body>
+</html>

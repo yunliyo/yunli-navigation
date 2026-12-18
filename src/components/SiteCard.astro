@@ -1,0 +1,44 @@
+---
+import type { LinkItem } from '../lib/data';
+
+interface Props {
+  item: LinkItem;
+}
+
+const { item } = Astro.props;
+const isExternal = item.url.startsWith('http');
+const host = isExternal ? new URL(item.url).hostname.replace('www.', '') : '本站';
+const brandIcon = item.brand ? `fa-brands fa-${item.brand}` : null;
+const initial = item.text ?? item.title.slice(0, 2);
+---
+
+<a
+  href={item.url}
+  target={isExternal ? '_blank' : '_self'}
+  rel={isExternal ? 'noopener noreferrer' : undefined}
+  data-tags={item.tags.join(',')}
+  data-keywords={`${item.title} ${item.desc} ${item.tags.join(' ')} ${host}`.toLowerCase()}
+  class="site-card card-shadow group relative flex items-center gap-3 rounded-lg border border-line bg-card px-3.5 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-md"
+>
+  <span class="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-md text-white" style={`background-color:${item.color}`}>
+    {
+      brandIcon ? (
+        <i class={`${brandIcon} text-[22px]`} aria-hidden="true" />
+      ) : (
+        <span class="text-[13px] font-semibold tracking-tight">{initial}</span>
+      )
+    }
+  </span>
+
+  <span class="min-w-0 flex-1">
+    <span class="block truncate text-[14px] font-semibold leading-5 text-ink">{item.title}</span>
+    <span class="mt-0.5 block truncate text-[12px] leading-4 text-muted">{item.desc}</span>
+  </span>
+
+  <span
+    class="grid h-5 w-5 shrink-0 place-items-center rounded-full border border-line text-[9px] text-muted opacity-60 transition-all duration-200 group-hover:border-brand/40 group-hover:text-brand group-hover:opacity-100"
+    aria-hidden="true"
+  >
+    <i class="fa-solid fa-angle-right" />
+  </span>
+</a>

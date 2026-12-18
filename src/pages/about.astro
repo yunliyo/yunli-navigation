@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Header from '../components/Header.astro';
+import FloatingActions from '../components/FloatingActions.astro';
+import { getConfig, getSectionsWithLinks } from '../lib/data';
+
+const config = getConfig();
+const { groups } = getSectionsWithLinks();
+---
+
+<Base title="关于" description={config.site.description}>
+  <Sidebar config={config} groups={groups} />
+
+  <main class="lg:pl-[178px]">
+    <Header config={config} />
+
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('/hero.svg')" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/55" aria-hidden="true"></div>
+      <div class="relative">
+        <div class="px-4 pb-12 pt-10 sm:px-6 lg:px-8">
+          <h1 class="text-[26px] font-bold text-white">关于导航</h1>
+          <p class="mt-2 max-w-2xl text-[13.5px] leading-6 text-white/70">{config.site.description}</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-grid border-t border-line">
+      <div class="mx-auto max-w-[760px] space-y-6 px-4 py-8 sm:px-6">
+        <article class="card-shadow rounded-lg border border-line bg-card p-6">
+          <h2 class="mb-3 text-[16px] font-semibold">项目说明</h2>
+          <p class="text-[13.5px] leading-7 text-muted">
+            这是一个轻巧、干净、响应式的网址导航，收录科研办公、开发设计、悠闲娱乐等常用站点。
+            页面不依赖任何第三方统计与追踪，所有字体与图标都做了子集化处理，整站资源保持在很小的体积内。
+          </p>
+        </article>
+
+        <article id="submit" class="card-shadow scroll-mt-16 rounded-lg border border-line bg-card p-6">
+          <h2 class="mb-3 text-[16px] font-semibold">网站提交</h2>
+          <p class="text-[13.5px] leading-7 text-muted">
+            如果你有值得收录的站点，欢迎通过邮件提交站点名称、地址与一句话简介，会尽快评估并加入对应分类。
+          </p>
+        </article>
+
+        <article id="links" class="card-shadow scroll-mt-16 rounded-lg border border-line bg-card p-6">
+          <h2 class="mb-3 text-[16px] font-semibold">友情链接</h2>
+          <p class="text-[13.5px] leading-7 text-muted">欢迎同类型的导航站或优质站点交换链接，请先在自己站点添加本站后邮件联系。</p>
+        </article>
+
+        <article id="contact" class="card-shadow scroll-mt-16 rounded-lg border border-line bg-card p-6">
+          <h2 class="mb-3 text-[16px] font-semibold">联系方式</h2>
+          <p class="text-[13.5px] leading-7 text-muted">
+            微信公众号：****。也可以在文章页留言或通过邮件与作者取得联系。
+          </p>
+        </article>
+
+        <footer class="border-t border-line pt-5 text-[12.5px] text-muted">
+          <p>© {new Date().getFullYear()} {config.site.author} · {config.site.name}</p>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <FloatingActions />
+</Base>

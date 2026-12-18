@@ -1,0 +1,80 @@
+---
+import type { SiteConfig } from '../lib/data';
+
+interface SidebarGroup {
+  id: string;
+  name: string;
+  icon: string;
+  items: { id: string; name: string }[];
+}
+
+interface Props {
+  config: SiteConfig;
+  groups: SidebarGroup[];
+}
+
+const { config, groups } = Astro.props;
+---
+
+<aside
+  id="sidebar"
+  class="fixed inset-y-0 left-0 z-50 flex w-[178px] -translate-x-full flex-col border-r border-line bg-sidebar transition-transform duration-300 lg:translate-x-0"
+>
+  <a href="/" class="flex items-center gap-2.5 px-5 py-5">
+    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand text-sm font-bold text-white">N</span>
+    <span class="text-[15px] font-bold tracking-wide">{config.site.name}</span>
+  </a>
+
+  <nav class="flex-1 overflow-y-auto px-3 py-3">
+    {
+      groups.map((group, index) => {
+        const hasSub = !(group.items.length === 1 && group.items[0].name === group.name);
+        return (
+          <div data-sidebar-group={group.id} class={index === 0 ? 'sidebar-group is-active' : 'sidebar-group'}>
+            <a
+              href={`/#group-${group.id}`}
+              data-sidebar-link={group.id}
+              class="sidebar-link"
+              aria-expanded={hasSub ? 'false' : undefined}
+            >
+              <i class={`fa-solid fa-${group.icon} sidebar-icon`} aria-hidden="true" />
+              <span class="sidebar-label flex-1 truncate">{group.name}</span>
+              {hasSub && <i class="fa-solid fa-angle-right sidebar-chevron" aria-hidden="true" />}
+            </a>
+
+            {hasSub && (
+              <div class="sidebar-sub">
+                <div class="sidebar-sub-inner">
+                  {group.items.map((section) => (
+                    <a href={`/#section-${section.id}`} class="sidebar-sub-link">
+                      {section.name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      })
+    }
+  </nav>
+
+  <div class="border-t border-line px-2.5 py-3">
+    {
+      config.footerLinks.map((link) => (
+        <a
+          href={link.href}
+          class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[13px] text-muted transition-colors hover:bg-black/[0.04] hover:text-ink dark:hover:bg-white/[0.06]"
+        >
+          <i class={`fa-solid fa-${link.icon} w-4 text-center text-[12px]`} />
+          <span>{link.label}</span>
+        </a>
+      ))
+    }
+  </div>
+</aside>
+
+<div
+  id="sidebar-mask"
+  class="pointer-events-none fixed inset-0 z-40 bg-black/40 opacity-0 transition-opacity duration-300 lg:hidden"
+></div>
