@@ -121,3 +121,47 @@ sections:
     name: 设计资源
     icon: pen
     tags: [工具, 社区]
+  - id: webmaster
+    name: 站长工具
+    icon: screwdriver-wrench
+    tags: [工具]
+  - id: seo
+    name: SEO 与流量
+    icon: chart-line
+    tags: [工具]
+  - id: ai-chat
+    name: AI 对话
+    icon: comments
+    tags: [工具]
+  - id: ai-image
+    name: AI 绘画
+    icon: image
+    tags: [工具]
+  - id: ai-dev
+    name: AI 开发平台
+    icon: robot
+    tags: [工具]
+  - id: study-tools
+    name: 学习工具
+    icon: lightbulb
+    tags: [学习]
+  - id: poetry
+    name: 诗词古文
+    icon: feather
+    tags: [阅读]
+  - id: reading
+    name: 阅读与书城
+    icon: book-open
+    tags: [阅读]
+  - id: media-platform
+    name: 新媒体平台
+    icon: newspaper
+    tags: [媒体]
+  - id: media-tools
+    name: 创作与排版
+    icon: pen-nib
+    tags: [媒体, 工具]
+  - id: acg
+    name: 二次元社区
+    icon: gamepad
+    tags: [娱乐]

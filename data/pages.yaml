@@ -1,0 +1,41 @@
+pages:
+  - slug: zhanzhang
+    title: 站长导航
+    description: 收录站长工具、SEO 优化与建站服务等网站运营常用站点。
+    icon: globe
+    sections: [webmaster, seo, cloud]
+  - slug: ai
+    title: AI 导航
+    description: 收录 AI 对话、AI 绘画与模型开发等人工智能常用平台。
+    icon: robot
+    sections: [ai-chat, ai-image, ai-dev]
+  - slug: xuexi
+    title: 学习导航
+    description: 收录在线课程、学习工具与文档资料等教育学习站点。
+    icon: graduation-cap
+    sections: [learn, study-tools]
+  - slug: shici
+    title: 诗词阅读导航
+    description: 收录古诗词、国学经典与电子阅读相关站点。
+    icon: feather
+    sections: [poetry, reading]
+  - slug: keyan
+    title: 科研学术导航
+    description: 收录文献检索、学术出版与生物信息等科研常用站点。
+    icon: flask
+    sections: [academic, bio]
+  - slug: xinmeiti
+    title: 新媒体导航
+    description: 收录内容平台、创作工具与新媒体运营相关站点。
+    icon: newspaper
+    sections: [media-platform, media-tools]
+  - slug: it
+    title: IT 开发导航
+    description: 收录代码托管、开发工具与前端生态等程序员常用站点。
+    icon: code
+    sections: [dev, frontend]
+  - slug: acgn
+    title: ACGN 导航
+    description: 收录动漫、游戏、影视与二次元社区相关站点。
+    icon: gamepad
+    sections: [acg, video, game]

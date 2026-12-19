@@ -1,5 +1,5 @@
 ---
-import type { SiteConfig } from '../lib/data';
+import { getLinkRel, getLinkTarget, type SiteConfig } from '../lib/data';
 
 interface Props {
   config: SiteConfig;
@@ -26,6 +26,8 @@ const { config } = Astro.props;
             <div class="group relative">
               <a
                 href={item.href}
+                target={getLinkTarget(item.target)}
+                rel={getLinkRel(item.target)}
                 class="flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-[13.5px] text-ink/75 transition-colors hover:bg-black/5 hover:text-ink dark:hover:bg-white/10 sm:px-3"
               >
                 <i class={`fa-solid fa-${item.icon} text-[13px]`} />
@@ -41,6 +43,8 @@ const { config } = Astro.props;
                     {item.children.map((child) => (
                       <a
                         href={child.href}
+                        target={getLinkTarget(child.target)}
+                        rel={getLinkRel(child.target)}
                         class="flex items-center gap-2 rounded-md px-2.5 py-2 text-[13px] text-ink/75 transition-colors hover:bg-black/5 hover:text-brand dark:hover:bg-white/10"
                       >
                         <i class={`fa-solid fa-${child.icon} w-4 text-center text-[12px] text-muted`} />

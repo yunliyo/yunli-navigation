@@ -1,5 +1,5 @@
 ---
-import type { FriendLink } from '../lib/data';
+import { getLinkRel, getLinkTarget, type FriendLink } from '../lib/data';
 
 interface Props {
   items: FriendLink[];
@@ -20,8 +20,8 @@ const { items } = Astro.props;
         items.map((item) => (
           <a
             href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={getLinkTarget(item.target)}
+            rel={getLinkRel(item.target)}
             class="text-[12.5px] text-ink/75 transition-colors hover:text-brand"
           >
             {item.name}

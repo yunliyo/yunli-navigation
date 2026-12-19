@@ -1,5 +1,5 @@
 ---
-import type { LinkItem } from '../lib/data';
+import { getLinkRel, getLinkTarget, type LinkItem } from '../lib/data';
 
 interface Props {
   item: LinkItem;
@@ -14,8 +14,8 @@ const initial = item.text ?? item.title.slice(0, 2);
 
 <a
   href={item.url}
-  target={isExternal ? '_blank' : '_self'}
-  rel={isExternal ? 'noopener noreferrer' : undefined}
+  target={getLinkTarget(item.target)}
+  rel={getLinkRel(item.target)}
   data-tags={item.tags.join(',')}
   data-keywords={`${item.title} ${item.desc} ${item.tags.join(' ')} ${host}`.toLowerCase()}
   class="site-card card-shadow group relative flex items-center gap-3 rounded-lg border border-line bg-card px-3.5 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-md"

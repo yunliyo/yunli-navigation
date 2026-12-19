@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Header from '../components/Header.astro';
+import Section from '../components/Section.astro';
+import FriendLinks from '../components/FriendLinks.astro';
+import FloatingActions from '../components/FloatingActions.astro';
+import { getConfig, getPages, getSectionsWithLinks, type PageDef } from '../lib/data';
+
+export function getStaticPaths() {
+  return getPages().map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: PageDef;
+}
+
+const { page } = Astro.props;
+const config = getConfig();
+const { sections } = getSectionsWithLinks();
+const pageSections = page.sections.flatMap((id) => {
+  const section = sections.find((item) => item.id === id);
+  return section ? [section] : [];
+});
+
+const sidebarGroups = [
+  {
+    id: page.slug,
+    name: page.title,
+    icon: page.icon,
+    href: '#',
+    items: pageSections.map((section) => ({
+      id: section.id,
+      name: section.name,
+      href: `#section-${section.id}`,
+    })),
+  },
+];
+---
+
+<Base title={page.title} description={page.description}>
+  <Sidebar config={config} groups={sidebarGroups} />
+
+  <main class="lg:pl-[178px]">
+    <Header config={config} />
+
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('/hero.svg')" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/55" aria-hidden="true"></div>
+      <div class="relative">
+        <div class="mx-auto max-w-[1600px] px-4 pb-12 pt-10 sm:px-6 lg:px-8">
+          <div class="flex items-center gap-3">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-white/15 text-[18px] text-white">
+              <i class={`fa-solid fa-${page.icon}`} aria-hidden="true" />
+            </span>
+            <h1 class="text-[26px] font-bold text-white">{page.title}</h1>
+          </div>
+          <p class="mt-2 max-w-2xl text-[13.5px] leading-6 text-white/70">{page.description}</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-grid border-t border-line">
+      <div class="mx-auto max-w-[1600px] space-y-9 px-4 py-7 sm:px-6 lg:px-8">
+        {
+          pageSections.map((section) => (
+            <Section
+              id={section.id}
+              name={section.name}
+              icon={section.icon}
+              tags={section.tags}
+              items={section.items}
+            />
+          ))
+        }
+
+        <FriendLinks items={config.friendLinks} />
+
+        <footer class="border-t border-line pt-5 text-[12.5px] text-muted">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p>© {new Date().getFullYear()} {config.site.author} · {config.site.name}</p>
+            <p class="hidden sm:block">{config.site.description}</p>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <FloatingActions />
+</Base>

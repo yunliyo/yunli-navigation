@@ -5,7 +5,8 @@ export interface NavItem {
   label: string;
   href: string;
   icon: string;
-  children?: { label: string; href: string; icon: string }[];
+  target?: string;
+  children?: { label: string; href: string; icon: string; target?: string }[];
 }
 
 export interface SearchEngine {
@@ -23,9 +24,11 @@ export interface HeroTab {
 export interface FriendLink {
   name: string;
   url: string;
+  target?: string;
 }
 
 export interface SiteConfig {
+  target?: string;
   site: {
     name: string;
     description: string;
@@ -33,7 +36,7 @@ export interface SiteConfig {
   };
   nav: NavItem[];
   heroTabs: HeroTab[];
-  footerLinks: { label: string; href: string; icon: string }[];
+  footerLinks: { label: string; href: string; icon: string; target?: string }[];
   friendLinks: FriendLink[];
 }
 
@@ -64,9 +67,22 @@ export interface LinkItem {
   text?: string;
   color: string;
   tags: string[];
+  target?: string;
 }
 
 export type LinkMap = Record<string, LinkItem[]>;
+
+export interface PageDef {
+  slug: string;
+  title: string;
+  description: string;
+  icon: string;
+  sections: string[];
+}
+
+interface PagesData {
+  pages: PageDef[];
+}
 
 function readData<T>(file: string): T {
   const url = new URL(`../../data/${file}`, import.meta.url);
@@ -81,10 +97,19 @@ function readYaml<T>(file: string): T {
 let configCache: SiteConfig | undefined;
 let sitesCache: SiteData | undefined;
 let linksCache: LinkMap | undefined;
+let pagesCache: PagesData | undefined;
 
 export function getConfig(): SiteConfig {
   configCache ??= readData<SiteConfig>('config.json');
   return configCache;
+}
+
+export function getLinkTarget(target?: string): string {
+  return target ?? getConfig().target ?? '_self';
+}
+
+export function getLinkRel(target?: string): string | undefined {
+  return getLinkTarget(target) === '_blank' ? 'noopener noreferrer' : undefined;
 }
 
 export function getSites(): SiteData {
@@ -92,9 +117,23 @@ export function getSites(): SiteData {
   return sitesCache;
 }
 
+const DEFAULT_LINK_TARGET = '_blank';
+
 export function getLinks(): LinkMap {
-  linksCache ??= readData<LinkMap>('links.json');
+  if (!linksCache) {
+    linksCache = readData<LinkMap>('links.json');
+    for (const items of Object.values(linksCache)) {
+      for (const item of items) {
+        item.target ??= DEFAULT_LINK_TARGET;
+      }
+    }
+  }
   return linksCache;
+}
+
+export function getPages(): PageDef[] {
+  pagesCache ??= readYaml<PagesData>('pages.yaml');
+  return pagesCache.pages;
 }
 
 export function getSectionsWithLinks() {

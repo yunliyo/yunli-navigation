@@ -1,11 +1,12 @@
 ---
-import type { SiteConfig } from '../lib/data';
+import { getLinkRel, getLinkTarget, type SiteConfig } from '../lib/data';
 
 interface SidebarGroup {
   id: string;
   name: string;
   icon: string;
-  items: { id: string; name: string }[];
+  href?: string;
+  items: { id: string; name: string; href?: string }[];
 }
 
 interface Props {
@@ -32,10 +33,10 @@ const { config, groups } = Astro.props;
         return (
           <div data-sidebar-group={group.id} class={index === 0 ? 'sidebar-group is-active' : 'sidebar-group'}>
             <a
-              href={`/#group-${group.id}`}
+              href={group.href ?? `/#group-${group.id}`}
               data-sidebar-link={group.id}
               class="sidebar-link"
-              aria-expanded={hasSub ? 'false' : undefined}
+              aria-expanded={hasSub ? (index === 0 ? 'true' : 'false') : undefined}
             >
               <i class={`fa-solid fa-${group.icon} sidebar-icon`} aria-hidden="true" />
               <span class="sidebar-label flex-1 truncate">{group.name}</span>
@@ -46,7 +47,10 @@ const { config, groups } = Astro.props;
               <div class="sidebar-sub">
                 <div class="sidebar-sub-inner">
                   {group.items.map((section) => (
-                    <a href={`/#section-${section.id}`} class="sidebar-sub-link">
+                    <a
+                      href={section.href ?? `/#section-${section.id}`}
+                      class="sidebar-sub-link"
+                    >
                       {section.name}
                     </a>
                   ))}
@@ -64,6 +68,8 @@ const { config, groups } = Astro.props;
       config.footerLinks.map((link) => (
         <a
           href={link.href}
+          target={getLinkTarget(link.target)}
+          rel={getLinkRel(link.target)}
           class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[13px] text-muted transition-colors hover:bg-black/[0.04] hover:text-ink dark:hover:bg-white/[0.06]"
         >
           <i class={`fa-solid fa-${link.icon} w-4 text-center text-[12px]`} />

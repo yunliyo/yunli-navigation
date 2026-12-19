@@ -5,7 +5,7 @@
   font-weight: 900;
   font-display: block;
   src: url("/fonts/fa-solid-subset.woff2") format("woff2");
-  unicode-range: U+F002,U+F005,U+F013,U+F015,U+F02C-F02D,U+F03D-F03E,U+F05A,U+F075,U+F077,U+F086,U+F0B1,U+F0C1,U+F0C9,U+F105,U+F107,U+F11B,U+F120-F121,U+F185-F186,U+F19D,U+F1D8,U+F1EA,U+F233,U+F254,U+F304,U+F471,U+F518,U+F53F,U+F5AD,U+F7B6,U+F7D9;
+  unicode-range: U+F002,U+F005,U+F013,U+F015,U+F02C-F02D,U+F03D-F03E,U+F05A,U+F075,U+F077,U+F086,U+F0AC,U+F0B1,U+F0C1,U+F0C3,U+F0C9,U+F0EB,U+F105,U+F107,U+F11B,U+F120-F121,U+F185-F186,U+F19D,U+F1EA,U+F201,U+F233,U+F254,U+F304,U+F471,U+F518,U+F52D,U+F53F,U+F544,U+F5AD,U+F5FD,U+F7B6,U+F7D9;
 }
 
 @font-face {
@@ -14,7 +14,7 @@
   font-weight: 400;
   font-display: block;
   src: url("/fonts/fa-regular-subset.woff2") format("woff2");
-  unicode-range: U+F005,U+F03E,U+F075,U+F086,U+F185-F186,U+F1D8,U+F1EA,U+F254;
+  unicode-range: U+F005,U+F03E,U+F075,U+F086,U+F0EB,U+F185-F186,U+F1EA,U+F254;
 }
 
 @font-face {
@@ -35,6 +35,8 @@
 .fa-solid.fa-book::before{content:"\f02d"}
 .fa-solid.fa-book-open::before{content:"\f518"}
 .fa-solid.fa-briefcase::before{content:"\f0b1"}
+.fa-solid.fa-chart-line::before{content:"\f201"}
+.fa-solid.fa-line-chart::before{content:"\f201"}
 .fa-solid.fa-chevron-up::before{content:"\f077"}
 .fa-solid.fa-circle-info::before{content:"\f05a"}
 .fa-solid.fa-info-circle::before{content:"\f05a"}
@@ -42,9 +44,12 @@
 .fa-solid.fa-comment::before{content:"\f075"}
 .fa-solid.fa-comments::before{content:"\f086"}
 .fa-solid.fa-dna::before{content:"\f471"}
+.fa-solid.fa-feather::before{content:"\f52d"}
+.fa-solid.fa-flask::before{content:"\f0c3"}
 .fa-solid.fa-gamepad::before{content:"\f11b"}
 .fa-solid.fa-gear::before{content:"\f013"}
 .fa-solid.fa-cog::before{content:"\f013"}
+.fa-solid.fa-globe::before{content:"\f0ac"}
 .fa-solid.fa-graduation-cap::before{content:"\f19d"}
 .fa-solid.fa-mortar-board::before{content:"\f19d"}
 .fa-solid.fa-hourglass::before{content:"\f254"}
@@ -54,6 +59,8 @@
 .fa-solid.fa-home-alt::before{content:"\f015"}
 .fa-solid.fa-home-lg-alt::before{content:"\f015"}
 .fa-solid.fa-image::before{content:"\f03e"}
+.fa-solid.fa-layer-group::before{content:"\f5fd"}
+.fa-solid.fa-lightbulb::before{content:"\f0eb"}
 .fa-solid.fa-link::before{content:"\f0c1"}
 .fa-solid.fa-chain::before{content:"\f0c1"}
 .fa-solid.fa-magnifying-glass::before{content:"\f002"}
@@ -62,9 +69,9 @@
 .fa-solid.fa-mug-hot::before{content:"\f7b6"}
 .fa-solid.fa-newspaper::before{content:"\f1ea"}
 .fa-solid.fa-palette::before{content:"\f53f"}
-.fa-solid.fa-paper-plane::before{content:"\f1d8"}
 .fa-solid.fa-pen::before{content:"\f304"}
 .fa-solid.fa-pen-nib::before{content:"\f5ad"}
+.fa-solid.fa-robot::before{content:"\f544"}
 .fa-solid.fa-screwdriver-wrench::before{content:"\f7d9"}
 .fa-solid.fa-tools::before{content:"\f7d9"}
 .fa-solid.fa-server::before{content:"\f233"}
@@ -80,9 +87,9 @@
 .fa-regular.fa-hourglass::before{content:"\f254"}
 .fa-regular.fa-hourglass-empty::before{content:"\f254"}
 .fa-regular.fa-image::before{content:"\f03e"}
+.fa-regular.fa-lightbulb::before{content:"\f0eb"}
 .fa-regular.fa-moon::before{content:"\f186"}
 .fa-regular.fa-newspaper::before{content:"\f1ea"}
-.fa-regular.fa-paper-plane::before{content:"\f1d8"}
 .fa-regular.fa-star::before{content:"\f005"}
 .fa-regular.fa-sun::before{content:"\f185"}
 .fa-brands{font-family:"Font Awesome 6 Brands";font-weight:400}

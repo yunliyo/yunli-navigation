@@ -36,9 +36,10 @@ pnpm check    # Astro 类型检查
 
 | 文件 | 说明 |
 | --- | --- |
-| `data/config.json` | 站点名称/描述/作者、导航、搜索框引擎、页脚与友情链接 |
+| `data/config.json` | 站点名称/描述/作者、链接打开方式 `target`、导航、搜索框引擎、页脚与友情链接 |
 | `data/sites.yaml` | 分组（`groups`）与分类（`sections`）定义 |
-| `data/links.json` | 各分类下的站点条目，键名对应 `sections` 的 `id` |
+| `data/links.json` | 各分类下的站点条目，键名对应 `sections` 的 `id`，支持可选 `target`（默认 `_blank`） |
+| `data/pages.yaml` | 分类页面定义，由 `src/pages/[slug].astro` 动态生成 |
 | `src/content/posts/` | 文章 Markdown，支持 `title`、`description`、`date`、`tags` |
 | `src/styles/fonts.css` | 字体声明，子集化后自动生成，勿手改 |
 | `src/styles/icons.css` | 图标声明，子集化后自动生成，勿手改 |

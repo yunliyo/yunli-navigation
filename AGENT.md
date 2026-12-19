@@ -28,12 +28,13 @@ pnpm check     # Astro / TypeScript 类型检查
 
 - `data/config.json`：站点名称/描述/作者、导航菜单（`nav`）、搜索标签与引擎（`heroTabs`）、页脚链接与友情链接。
 - `data/sites.yaml`：分组（`groups`）与分类（`sections`）定义，`group.sections` 引用 section 的 `id`。
-- `data/links.json`：以 section `id` 为键的站点条目列表。
+- `data/links.json`：以 section `id` 为键的站点条目列表，条目可选 `target`（默认 `_blank`）。
+- `data/pages.yaml`：分类页面定义（`slug`、`title`、`description`、`icon` 与引用的 `sections`），由 `src/pages/[slug].astro` 生成对应页面。
 - `src/content/posts/*.md`：文章 Markdown，frontmatter 由 `src/content.config.ts` 约束（`title`、`description`、`date`、`tags`）。
-- `src/pages/`：`index.astro`（首页与交互脚本）、`about.astro`、`posts/index.astro`、`posts/[slug].astro`。
+- `src/pages/`：`index.astro`（首页与交互脚本）、`about.astro`、`posts/index.astro`、`posts/[slug].astro`、`[slug].astro`（分类页面模板，侧边栏展示当前页面目录）。
 - `src/layouts/Base.astro`：HTML 外壳、主题初始化内联脚本（18:00–06:00 自动暗色，手动选择存于 `localStorage` 的 `yunli-theme`）。
 - `src/components/`：`Header`、`Sidebar`、`Hero`、`Section`、`SiteCard`、`FriendLinks`、`FloatingActions`。
-- `src/lib/data.ts`：构建期读取 `data/` 的类型与函数（`getConfig`、`getSites`、`getLinks`、`getSectionsWithLinks`、`iconClass`、`formatDate`）。
+- `src/lib/data.ts`：构建期读取 `data/` 的类型与函数（`getConfig`、`getSites`、`getLinks`、`getPages`、`getSectionsWithLinks`、`iconClass`、`formatDate`）。
 - `src/lib/ui.ts`：客户端 UI 初始化（主题切换、侧边栏、悬浮按钮）。
 - `src/styles/global.css`：Tailwind 入口、暗色变体、主题色变量与自定义工具类。
 - `astro.config.mjs`：站点地址 `site`、HTML 压缩、内联样式与 Tailwind 插件配置。
@@ -47,6 +48,6 @@ pnpm check     # Astro / TypeScript 类型检查
 - 样式优先复用 `global.css` 中的语义色 token（`bg-page`、`bg-card`、`text-ink`、`text-muted`、`border-line`、`bg-brand` 等）与现有 Tailwind 写法，避免硬编码颜色。
 - 暗色模式通过 `data-theme="dark"` 属性与 `@custom-variant dark` 实现，不要改用媒体查询或 Tailwind 默认暗色策略。
 - 项目使用相对路径导入（如 `../lib/data`），未配置路径别名；TypeScript 为 strict 模式。
-- 外链统一使用 `target="_blank"` 与 `rel="noopener noreferrer"`；搜索框提交通过 `window.open(..., '_blank', 'noopener')`。
+- 链接打开方式由 `data/config.json` 的全局 `target` 与条目级 `target` 控制（未设置时回退为 `_self`），模板统一通过 `getLinkTarget` / `getLinkRel` 读取；`target="_blank"` 时自动添加 `rel="noopener noreferrer"`；搜索框提交通过 `window.open(..., '_blank', 'noopener')`。
 - 现有交互逻辑直接写在页面的 `<script>` 或 `src/lib/ui.ts` 中，新增交互应保持轻量、静态优先，避免引入不必要的框架或运行时依赖。
 - 部署时执行 `pnpm build` 后将 `dist/` 发布到任意静态托管平台，站点地址在 `astro.config.mjs` 的 `site` 字段中设置。

@@ -4,36 +4,27 @@
     "description": "一个轻巧、干净、响应式的网址导航，收录科研办公、开发设计与悠闲娱乐常用站点。",
     "author": "Yunli"
   },
+  "target": "_self",
   "nav": [
+    { "label": "首页", "href": "/", "icon": "home", "target": "_self" },
     {
-      "label": "首页",
+      "label": "分类",
       "href": "/",
-      "icon": "house",
+      "icon": "layer-group",
+      "target": "_self",
       "children": [
-        { "label": "作者站点", "href": "/#group-author", "icon": "pen-nib" },
-        { "label": "常用推荐", "href": "/#group-common", "icon": "star" },
-        { "label": "程序代码", "href": "/#group-code", "icon": "code" },
-        { "label": "工作职场", "href": "/#group-work", "icon": "briefcase" },
-        { "label": "生信科研", "href": "/#group-research", "icon": "hourglass" },
-        { "label": "教育学习", "href": "/#group-study", "icon": "graduation-cap" },
-        { "label": "悠闲娱乐", "href": "/#group-fun", "icon": "mug-hot" },
-        { "label": "社区论坛", "href": "/#group-forum", "icon": "comments" },
-        { "label": "工具集合", "href": "/#group-tools", "icon": "screwdriver-wrench" },
-        { "label": "素材资源", "href": "/#group-media", "icon": "image" }
+        { "label": "站长导航", "href": "/zhanzhang", "icon": "globe", "target": "_self" },
+        { "label": "AI导航", "href": "/ai", "icon": "robot", "target": "_self" },
+        { "label": "学习导航", "href": "/xuexi", "icon": "graduation-cap", "target": "_self" },
+        { "label": "诗词阅读导航", "href": "/shici", "icon": "feather", "target": "_self" },
+        { "label": "科研学术导航", "href": "/keyan", "icon": "flask", "target": "_self" },
+        { "label": "新媒体导航", "href": "/xinmeiti", "icon": "newspaper", "target": "_self" },
+        { "label": "IT开发导航", "href": "/it", "icon": "code", "target": "_self" },
+        { "label": "ACGN导航", "href": "/acgn", "icon": "gamepad", "target": "_self" }
       ]
     },
-    { "label": "作者", "href": "/posts", "icon": "book" },
-    {
-      "label": "关于",
-      "href": "/about",
-      "icon": "gear",
-      "children": [
-        { "label": "项目说明", "href": "/about", "icon": "circle-info" },
-        { "label": "网站提交", "href": "/about#submit", "icon": "paper-plane" },
-        { "label": "友情链接", "href": "/about#links", "icon": "link" },
-        { "label": "联系方式", "href": "/about#contact", "icon": "comment" }
-      ]
-    }
+    { "label": "博客", "href": "/posts", "icon": "book", "target": "_self" },
+    { "label": "关于", "href": "/about", "icon": "gear", "target": "_self" }
   ],
   "heroTabs": [
     {
@@ -104,9 +95,7 @@
     }
   ],
   "footerLinks": [
-    { "label": "网站提交", "href": "/about#submit", "icon": "paper-plane" },
-    { "label": "友情链接", "href": "/about#links", "icon": "link" },
-    { "label": "关于导航", "href": "/about", "icon": "circle-info" }
+    { "label": "关于", "href": "/about", "icon": "circle-info", "target": "_self" }
   ],
   "friendLinks": [
     { "name": "语雀", "url": "https://www.yuque.com" },

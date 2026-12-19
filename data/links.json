@@ -1,9 +1,6 @@
 {
   "author": [
-    { "title": "作者博客", "desc": "记录学习与生活的地方。", "url": "/posts", "text": "博", "color": "#e64b3a", "tags": ["常用", "社区"] },
-    { "title": "关于本站", "desc": "项目说明与联系方式。", "url": "/about", "text": "关", "color": "#4b6cf2", "tags": ["常用", "工具"] },
-    { "title": "网站提交", "desc": "推荐你喜欢的站点。", "url": "/about#submit", "text": "提", "color": "#1b9e77", "tags": ["常用", "工具"] },
-    { "title": "友情链接", "desc": "互换友链，共同成长。", "url": "/about#links", "text": "链", "color": "#f59e0b", "tags": ["常用", "社区"] }
+    { "title": "博客", "desc": "记录学习与生活的地方。", "url": "/posts", "text": "博", "color": "#e64b3a", "tags": ["常用", "社区"] }
   ],
   "common": [
     { "title": "语雀", "desc": "专业的云端知识库。", "url": "https://www.yuque.com", "text": "语", "color": "#00b96b", "tags": ["常用", "工具", "社区"] },
@@ -149,5 +146,110 @@
     { "title": "牛客网", "desc": "求职题库与面经社区。", "url": "https://www.nowcoder.com", "text": "牛", "color": "#2e7d32", "tags": ["求职", "社区"] },
     { "title": "LinkedIn", "desc": "全球职业社交网络。", "url": "https://www.linkedin.com", "text": "in", "color": "#0a66c2", "tags": ["求职", "社区"] },
     { "title": "GitHub Jobs", "desc": "技术岗位机会。", "url": "https://github.com/explore", "brand": "github", "color": "#24292f", "tags": ["求职"] }
+  ],
+  "webmaster": [
+    { "title": "站长之家", "desc": "站长资讯与建站工具平台。", "url": "https://www.chinaz.com", "text": "站", "color": "#2d8cf0", "tags": ["工具"] },
+    { "title": "爱站网", "desc": "网站权重与 SEO 数据查询。", "url": "https://www.aizhan.com", "text": "爱", "color": "#f56c6c", "tags": ["工具"] },
+    { "title": "5118", "desc": "大数据与 SEO 分析工具。", "url": "https://www.5118.com", "text": "5118", "color": "#ff6a00", "tags": ["工具"] },
+    { "title": "百度搜索资源平台", "desc": "百度站长平台与资源提交。", "url": "https://ziyuan.baidu.com", "text": "百", "color": "#2932e1", "tags": ["工具"] },
+    { "title": "站长工具", "desc": "综合站长工具集合。", "url": "https://tool.chinaz.com", "text": "工", "color": "#3a7bd5", "tags": ["工具"] },
+    { "title": "站长素材", "desc": "建站素材与模板资源。", "url": "https://sc.chinaz.com", "text": "素", "color": "#188eee", "tags": ["工具"] }
+  ],
+  "seo": [
+    { "title": "Google Search Console", "desc": "谷歌搜索收录与性能监控。", "url": "https://search.google.com/search-console", "text": "G", "color": "#4285f4", "tags": ["工具"] },
+    { "title": "Bing Webmaster Tools", "desc": "必应站长工具与收录提交。", "url": "https://www.bing.com/webmasters", "text": "B", "color": "#008373", "tags": ["工具"] },
+    { "title": "百度统计", "desc": "网站流量统计与分析。", "url": "https://tongji.baidu.com", "text": "统", "color": "#2932e1", "tags": ["工具"] },
+    { "title": "Google Analytics", "desc": "谷歌网站分析平台。", "url": "https://analytics.google.com", "brand": "google", "color": "#f9ab00", "tags": ["工具"] },
+    { "title": "友盟+", "desc": "移动与网站数据统计。", "url": "https://www.umeng.com", "text": "友", "color": "#00a4ff", "tags": ["工具"] },
+    { "title": "百度指数", "desc": "关键词搜索趋势分析。", "url": "https://index.baidu.com", "text": "指", "color": "#2932e1", "tags": ["工具"] },
+    { "title": "Google Trends", "desc": "谷歌全球搜索趋势。", "url": "https://trends.google.com", "brand": "google", "color": "#4285f4", "tags": ["工具"] }
+  ],
+  "ai-chat": [
+    { "title": "ChatGPT", "desc": "OpenAI 对话式 AI 助手。", "url": "https://chatgpt.com", "text": "GPT", "color": "#10a37f", "tags": ["工具"] },
+    { "title": "Claude", "desc": "Anthropic 对话式 AI 助手。", "url": "https://claude.ai", "text": "C", "color": "#d97757", "tags": ["工具"] },
+    { "title": "Gemini", "desc": "谷歌多模态 AI 助手。", "url": "https://gemini.google.com", "brand": "google", "color": "#4285f4", "tags": ["工具"] },
+    { "title": "DeepSeek", "desc": "深度求索 AI 对话助手。", "url": "https://chat.deepseek.com", "text": "深", "color": "#4d6bfe", "tags": ["工具"] },
+    { "title": "豆包", "desc": "字节跳动 AI 对话助手。", "url": "https://www.doubao.com", "text": "豆", "color": "#3d6df9", "tags": ["工具"] },
+    { "title": "Kimi", "desc": "月之暗面长文本 AI 助手。", "url": "https://kimi.moonshot.cn", "text": "K", "color": "#000000", "tags": ["工具"] },
+    { "title": "通义千问", "desc": "阿里云 AI 对话助手。", "url": "https://tongyi.aliyun.com", "text": "通", "color": "#615ced", "tags": ["工具"] },
+    { "title": "文心一言", "desc": "百度 AI 对话助手。", "url": "https://yiyan.baidu.com", "text": "文", "color": "#2932e1", "tags": ["工具"] }
+  ],
+  "ai-image": [
+    { "title": "Midjourney", "desc": "AI 图像生成平台。", "url": "https://www.midjourney.com", "text": "MJ", "color": "#000000", "tags": ["工具"] },
+    { "title": "Stable Diffusion", "desc": "开源 AI 图像生成模型。", "url": "https://stability.ai", "text": "SD", "color": "#a855f7", "tags": ["工具"] },
+    { "title": "DALL·E", "desc": "OpenAI 图像生成模型。", "url": "https://openai.com/dall-e-3", "text": "D", "color": "#10a37f", "tags": ["工具"] },
+    { "title": "通义万相", "desc": "阿里云 AI 绘画工具。", "url": "https://tongyi.aliyun.com/wanxiang/", "text": "万", "color": "#615ced", "tags": ["工具"] },
+    { "title": "文心一格", "desc": "百度 AI 艺术创作平台。", "url": "https://yige.baidu.com", "text": "一", "color": "#2932e1", "tags": ["工具"] },
+    { "title": "即梦 AI", "desc": "剪映 AI 图片与视频创作。", "url": "https://jimeng.jianying.com", "text": "即", "color": "#000000", "tags": ["工具"] },
+    { "title": "LiblibAI", "desc": "国内 AI 绘画模型社区。", "url": "https://www.liblib.art", "text": "L", "color": "#ff6b00", "tags": ["工具"] },
+    { "title": "Civitai", "desc": "AI 绘画模型分享社区。", "url": "https://civitai.com", "text": "C", "color": "#1971c2", "tags": ["社区", "工具"] }
+  ],
+  "ai-dev": [
+    { "title": "Hugging Face", "desc": "开源 AI 模型与数据集社区。", "url": "https://huggingface.co", "text": "HF", "color": "#f59e0b", "tags": ["工具", "社区"] },
+    { "title": "OpenAI Platform", "desc": "OpenAI API 开发平台。", "url": "https://platform.openai.com", "text": "API", "color": "#10a37f", "tags": ["工具"] },
+    { "title": "Anthropic API", "desc": "Claude API 开发平台。", "url": "https://www.anthropic.com/api", "text": "A", "color": "#d97757", "tags": ["工具"] },
+    { "title": "阿里云百炼", "desc": "阿里云大模型服务平台。", "url": "https://bailian.console.aliyun.com", "text": "百炼", "color": "#615ced", "tags": ["工具"] },
+    { "title": "火山方舟", "desc": "字节跳动大模型服务平台。", "url": "https://www.volcengine.com/product/ark", "text": "方舟", "color": "#1664ff", "tags": ["工具"] },
+    { "title": "智谱 AI", "desc": "国产大模型开放平台。", "url": "https://www.zhipuai.cn", "text": "智", "color": "#3859ff", "tags": ["工具"] },
+    { "title": "ModelScope", "desc": "魔搭开源模型社区。", "url": "https://modelscope.cn", "text": "M", "color": "#624aff", "tags": ["工具", "社区"] },
+    { "title": "Ollama", "desc": "本地运行大语言模型。", "url": "https://ollama.com", "text": "O", "color": "#000000", "tags": ["工具"] }
+  ],
+  "study-tools": [
+    { "title": "百度文库", "desc": "文档资料分享平台。", "url": "https://wenku.baidu.com", "text": "文", "color": "#2932e1", "tags": ["学习"] },
+    { "title": "豆丁网", "desc": "文档在线阅读与分享。", "url": "https://www.docin.com", "text": "豆", "color": "#ff6a00", "tags": ["学习"] },
+    { "title": "幕布", "desc": "大纲笔记与思维导图。", "url": "https://mubu.com", "text": "幕", "color": "#2f6fe4", "tags": ["学习", "工具"] },
+    { "title": "印象笔记", "desc": "知识管理与笔记工具。", "url": "https://www.yinxiang.com", "text": "印", "color": "#00a82d", "tags": ["学习", "工具"] },
+    { "title": "Anki", "desc": "间隔重复记忆卡片工具。", "url": "https://apps.ankiweb.net", "text": "A", "color": "#2f6fe4", "tags": ["学习", "工具"] },
+    { "title": "网易公开课", "desc": "国内外名校公开课程。", "url": "https://open.163.com", "text": "网", "color": "#e60012", "tags": ["学习"] },
+    { "title": "可汗学院", "desc": "免费在线学习平台。", "url": "https://zh.khanacademy.org", "text": "K", "color": "#14bf96", "tags": ["学习"] },
+    { "title": "学习强国", "desc": "综合学习平台。", "url": "https://www.xuexi.cn", "text": "学", "color": "#e60012", "tags": ["学习"] }
+  ],
+  "poetry": [
+    { "title": "古诗文网", "desc": "古诗文阅读与赏析。", "url": "https://www.gushiwen.cn", "text": "诗", "color": "#8b5e3c", "tags": ["阅读"] },
+    { "title": "诗词名句网", "desc": "古诗词名句大全。", "url": "https://www.shicimingju.com", "text": "词", "color": "#b45309", "tags": ["阅读"] },
+    { "title": "中国诗歌网", "desc": "中国作家协会诗歌平台。", "url": "https://www.zgshige.com", "text": "歌", "color": "#c0392b", "tags": ["阅读"] },
+    { "title": "搜韵", "desc": "诗词格律与韵典查询。", "url": "https://sou-yun.cn", "text": "韵", "color": "#2c6e49", "tags": ["阅读", "工具"] },
+    { "title": "汉典", "desc": "汉字字典与古籍查询。", "url": "https://www.zdic.net", "text": "典", "color": "#7c3aed", "tags": ["阅读", "工具"] },
+    { "title": "国学网", "desc": "国学经典与古籍阅读。", "url": "https://www.guoxue.com", "text": "国", "color": "#92400e", "tags": ["阅读"] },
+    { "title": "西窗烛", "desc": "古诗词赏析与创作社区。", "url": "https://www.xichuangzhu.com", "text": "烛", "color": "#d97706", "tags": ["阅读"] },
+    { "title": "诗词吾爱", "desc": "诗词创作与交流社区。", "url": "https://www.52shici.com", "text": "爱", "color": "#be123c", "tags": ["阅读", "社区"] }
+  ],
+  "reading": [
+    { "title": "微信读书", "desc": "微信读书在线阅读。", "url": "https://weread.qq.com", "text": "读", "color": "#1a73e8", "tags": ["阅读"] },
+    { "title": "豆瓣读书", "desc": "图书评分与书评。", "url": "https://book.douban.com", "text": "豆", "color": "#2e963d", "tags": ["阅读", "社区"] },
+    { "title": "京东读书", "desc": "京东电子书阅读平台。", "url": "https://e.jd.com", "text": "京", "color": "#e1251b", "tags": ["阅读"] },
+    { "title": "当当云阅读", "desc": "当当电子书与听书。", "url": "https://e.dangdang.com", "text": "当", "color": "#c8102e", "tags": ["阅读"] },
+    { "title": "知乎盐选", "desc": "知乎付费阅读内容。", "url": "https://www.zhihu.com/paid", "text": "盐", "color": "#0084ff", "tags": ["阅读"] },
+    { "title": "得到", "desc": "知识付费与电子书平台。", "url": "https://www.dedao.cn", "text": "得", "color": "#f5a623", "tags": ["阅读"] },
+    { "title": "喜马拉雅", "desc": "音频书与播客平台。", "url": "https://www.ximalaya.com", "text": "喜", "color": "#f86442", "tags": ["阅读"] }
+  ],
+  "media-platform": [
+    { "title": "微信公众号", "desc": "微信公众平台。", "url": "https://mp.weixin.qq.com", "brand": "weixin", "color": "#07c160", "tags": ["媒体"] },
+    { "title": "微博", "desc": "新浪微博社交平台。", "url": "https://weibo.com", "text": "微", "color": "#e6162d", "tags": ["媒体", "社区"] },
+    { "title": "抖音", "desc": "短视频创作与分享平台。", "url": "https://www.douyin.com", "text": "抖", "color": "#161823", "tags": ["媒体"] },
+    { "title": "小红书", "desc": "生活方式分享社区。", "url": "https://www.xiaohongshu.com", "text": "红", "color": "#ff2442", "tags": ["媒体", "社区"] },
+    { "title": "哔哩哔哩", "desc": "年轻人的视频社区。", "url": "https://www.bilibili.com", "brand": "bilibili", "color": "#fb7299", "tags": ["媒体", "社区"] },
+    { "title": "知乎", "desc": "问答与内容社区。", "url": "https://www.zhihu.com", "text": "知", "color": "#0084ff", "tags": ["媒体", "社区"] },
+    { "title": "今日头条", "desc": "资讯内容分发平台。", "url": "https://www.toutiao.com", "text": "头", "color": "#f04142", "tags": ["媒体"] },
+    { "title": "百家号", "desc": "百度内容创作平台。", "url": "https://baijiahao.baidu.com", "text": "百", "color": "#2932e1", "tags": ["媒体"] }
+  ],
+  "media-tools": [
+    { "title": "新榜", "desc": "新媒体内容数据平台。", "url": "https://www.newrank.cn", "text": "榜", "color": "#ff5c39", "tags": ["媒体", "工具"] },
+    { "title": "135 编辑器", "desc": "微信公众号图文排版。", "url": "https://www.135editor.com", "text": "135", "color": "#ff6a00", "tags": ["媒体", "工具"] },
+    { "title": "秀米", "desc": "公众号图文排版工具。", "url": "https://xiumi.us", "text": "秀", "color": "#f56c6c", "tags": ["媒体", "工具"] },
+    { "title": "创客贴", "desc": "在线平面设计工具。", "url": "https://www.chuangkit.com", "text": "创", "color": "#2f6fe4", "tags": ["媒体", "工具"] },
+    { "title": "Canva", "desc": "在线设计协作平台。", "url": "https://www.canva.cn", "text": "C", "color": "#00c4cc", "tags": ["媒体", "工具"] },
+    { "title": "剪映", "desc": "视频剪辑与创作工具。", "url": "https://www.capcut.cn", "text": "剪", "color": "#000000", "tags": ["媒体", "工具"] },
+    { "title": "稿定设计", "desc": "在线设计与图片编辑。", "url": "https://www.gaoding.com", "text": "稿", "color": "#ff6b00", "tags": ["媒体", "工具"] }
+  ],
+  "acg": [
+    { "title": "萌娘百科", "desc": "二次元百科社区。", "url": "https://zh.moegirl.org.cn", "text": "萌", "color": "#f472b6", "tags": ["娱乐", "社区"] },
+    { "title": "Pixiv", "desc": "日本插画交流平台。", "url": "https://www.pixiv.net", "text": "P", "color": "#0096fa", "tags": ["娱乐", "社区"] },
+    { "title": "动漫之家", "desc": "动漫资讯与漫画阅读。", "url": "https://www.dmzj.com", "text": "漫", "color": "#ff6a00", "tags": ["娱乐"] },
+    { "title": "哔哩哔哩", "desc": "二次元视频社区。", "url": "https://www.bilibili.com", "brand": "bilibili", "color": "#fb7299", "tags": ["娱乐", "社区"] },
+    { "title": "AcFun", "desc": "弹幕视频社区。", "url": "https://www.acfun.cn", "text": "A", "color": "#fd4c5b", "tags": ["娱乐", "社区"] },
+    { "title": "米游社", "desc": "米哈游游戏社区。", "url": "https://www.miyoushe.com", "text": "米", "color": "#4a9bf5", "tags": ["娱乐", "社区"] },
+    { "title": "TapTap", "desc": "游戏社区与下载。", "url": "https://www.taptap.cn", "text": "Tap", "color": "#12b7f5", "tags": ["娱乐", "社区"] },
+    { "title": "游民星空", "desc": "单机游戏资讯与评测。", "url": "https://www.gamersky.com", "text": "游", "color": "#0b5ca8", "tags": ["娱乐"] }
   ]
 }
